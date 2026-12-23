@@ -1,0 +1,48 @@
+.hero{background:radial-gradient(ellipse at 78% 69%,#007baf66,transparent 34%),radial-gradient(ellipse at 32% 130%,var(--deep),transparent 72%),linear-gradient(112deg,#201951,#10112e 76%,#141839);min-height:280px}
+.hero:before,.hero:after,.orbit{border-color:#93cbff20}
+#robot{inset:0 0 0 auto;overflow:hidden;touch-action:manipulation;border:0;isolation:isolate}
+#robot svg{position:absolute;left:10%;width:80%;top:0;height:84%;filter:drop-shadow(0 0 9px #64faff92);transform:perspective(650px) rotateY(var(--yaw,0deg)) rotateX(var(--pitch,0deg));transition:transform .18s;pointer-events:none}
+#robot:before{content:'';position:absolute;top:0;bottom:12%;width:68%;background:linear-gradient(0deg,#72efff6b,#51cdff18 45%,transparent);clip-path:polygon(0 0,100% 0,69% 100%,31% 100%)}
+#robot:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#70eaff23 3px 4px);mask-image:radial-gradient(ellipse 45% 48% at 50% 50%,black 2%,transparent 100%)}
+#particles{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+#robot .stars{fill:#9bfaff}#robot .eyes{fill:#b9ffff}
+#robot .wave{animation-duration:6s}
+body.speaking #robot .wave{animation-duration:1.6s}
+#deskBtn{background:var(--soft);color:var(--accent);border-color:transparent}
+#deck,#deskInfo,#deskTools,#deskVideo,#deskStatus,#deskBar{display:none}
+body.desk{overflow:hidden;background:#070d20}
+.desk #deck{display:block;position:fixed;inset:0;z-index:10;color:#deedff;background:radial-gradient(ellipse at 35% 52%,#13345d,#0c1631 43%,#070b1f 73%)}
+#deskBar,#deskTools,#deskInfo,#deskStatus{position:absolute;z-index:5}
+.desk #deskBar{display:flex;left:0;top:0;width:100%;height:76px;padding:0 3%;border-bottom:1px solid #b3d6ff24;background:#070d21ca;backdrop-filter:blur(16px)}
+#deskBar button,#deskTools button{color:#f2faff;background:#192745c9;border:1px solid #adceff38;padding:10px 15px;backdrop-filter:blur(12px)}
+#deskBar button:hover,#deskTools button:hover,#deskTools button.on{background:#164451;border-color:#6cf6ec;color:#8cfff8}
+#deskBar .brand em{background:#0e454d;color:#88fff6}
+#stage{position:absolute;inset:76px calc(clamp(335px,30vw,455px) + 4vw) 0 0;overflow:hidden;perspective:700px}
+#floor{position:absolute;top:67%;left:-75%;width:250%;height:105%;transform-origin:center top;transform:rotateX(64deg);background:linear-gradient(90deg,#75ccff2e 1px,transparent 1px),linear-gradient(0deg,#75ccff2e 1px,transparent 1px),radial-gradient(ellipse at 50% 30%,#31579355,transparent 65%);background-size:55px 55px,55px 55px,100% 100%;mask-image:linear-gradient(transparent,black 22%,transparent 87%)}
+#stage:before{content:'';position:absolute;inset:0;background:radial-gradient(#8dcfff55 1px,transparent 1px) 5px 4px/49px 49px;mask-image:linear-gradient(0deg,transparent,black 63%,transparent)}
+.desk #robot{width:min(90%,80vh);height:auto;aspect-ratio:1.24;position:absolute;inset:var(--y,49%) auto auto var(--x,50%);transform:translate(-50%,-50%) scale(var(--scale,1));cursor:grab;touch-action:none;background:transparent;overflow:visible;filter:drop-shadow(0 0 35px #37bcff23)}
+.desk #robot:active{cursor:grabbing}
+.desk #robot svg{filter:drop-shadow(0 0 17px #4be2ff77)}
+.desk #robot:after{background:repeating-linear-gradient(0deg,#0529481a 0 2px,#a8fcff44 2px 3px,transparent 3px 5px);animation:scan 3s linear infinite}
+@keyframes scan{to{background-position:0 40px}}
+.desk #deskTools,.desk #deskInfo{display:flex;justify-content:center;gap:10px;width:100%;align-items:center}
+#deskTools{bottom:21px;flex-wrap:wrap}#deskTools input{width:94px;margin:0;background:#5eacc9;accent-color:#83ffee}
+#deskTools label{padding:10px 14px;background:#101a31df;border-radius:10px}
+#deskInfo{top:20px;pointer-events:none}#deskInfo span{padding:7px 13px;background:#06142a90;border:1px solid #55e0ff30;border-radius:20px;color:#b5e9ff;font-size:13px}
+.desk #deskStatus{display:block;bottom:86px;left:5%;width:90%;text-align:center;font-size:13px;color:#a7c4e6;text-shadow:0 1px 3px #000;pointer-events:none}
+.camera #deskVideo{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.camera #floor,.camera #stage:before{display:none}
+.desk #chat{position:fixed;z-index:12;inset:100px 2.5vw 24px auto;margin:0;width:clamp(335px,30vw,455px);height:auto;--surface:#101a34;--ink:#ecf4ff;--dim:#a4b8d6;--bg:#1c2a48;--line:#273955;--accent:#67e7ef;--soft:#1d3053;--deep:#1c69ac;--last:#70f7f8;color:var(--ink);border-color:#92eaff30;background:linear-gradient(165deg,#172442ef,#0a1228ee);backdrop-filter:blur(16px)}
+.desk #chat .primary,.desk .bubble.user{background:#3262cf;color:white}.desk #send input::placeholder{color:#96a8ca}.desk #expand{display:none}.desk #mobileChat{display:none}
+#talk,#listen{padding:5px;box-shadow:none;border:0;color:var(--dim)}#listen.on,#talk.on{color:var(--accent);background:var(--soft)}#listen svg,#talk svg{width:17px}#send{gap:2px}
+#chat .chatTop{padding:15px}#telemetry{font-size:11px;color:var(--dim);padding:0 19px 12px;overflow-wrap:anywhere}
+#deskBar .group span{font-size:13px;color:#a7c4e6}
+@media(max-width:900px){.desk #deskBar{height:58px}.desk #deskBar .brand{font-size:17px}#deskBar .group span{display:none}#stage{inset:58px 0 49dvh}.desk #chat{inset:auto 2vw 1dvh;width:96vw;height:48dvh;border-radius:18px}.desk #chat .chatTop{padding:8px 15px}.desk #chat .face{width:35px;height:35px}.desk #chat #suggest{flex-wrap:nowrap;overflow:auto;padding:5px 12px;min-height:42px}.desk #chat #suggest button{white-space:nowrap}.desk #messages{min-height:45px;padding:8px 10px 0}.desk .bubble{padding:8px 10px}.desk #chat .chatFoot{padding:4px 15px}.desk #telemetry{padding-bottom:5px}.desk #robot{height:78%;width:auto;max-width:98%;top:var(--y,43%)}#deskInfo{top:5px}#deskInfo span{font-size:11px;padding:3px 7px}.desk #deskStatus{bottom:43px;font-size:11px}#deskTools{bottom:5px;gap:5px}#deskTools button,#deskTools label,#deskBar button{font-size:12px;padding:7px}#deskTools input{width:59px}.heading .actions{flex-wrap:wrap}.actions button{white-space:nowrap}}
+@media(max-width:610px){.hero{min-height:205px}#robot{inset:1% -4% auto auto;height:66%}.heading .actions button{font-size:12px;padding:10px 7px;gap:4px}.actions button svg{width:14px}#deskBar .brand em{display:none}}
+@media(max-height:680px){.desk #deskInfo{display:none}.desk #chat #suggest{display:none}.desk #deskStatus{display:none}}
+.speaking #smile{transform-box:fill-box;transform-origin:center;animation:mouth .25s ease-in-out infinite alternate}
+@keyframes mouth{from{transform:scaleY(.3)}to{transform:scaleY(1.8)}}
+@media(prefers-reduced-motion:reduce){.desk #robot:after,.speaking #smile{animation:none}}
+body.still #robot:after{animation:none}
+.desk .shell,.desk header{visibility:hidden}.desk .shell #chat{visibility:visible}
+.desk #chat{display:flex}.desk #chat .chatTop{visibility:visible}

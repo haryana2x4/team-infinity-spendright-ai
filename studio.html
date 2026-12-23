@@ -1,0 +1,287 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SpendRight AI · Campaign studio</title><style>/*STYLES*/</style></head>
+<body>
+<header><div class="shell row">
+<div class="brand"><svg viewBox="0 0 36 36" width="36" height="36"><rect width="36" height="36" rx="11" fill="var(--accent)"/><path d="M8 21L16 11H27L19 21Z" fill="white"/><path d="M10 26L18 16H29L21 26Z" fill="#dcff6f"/></svg>SpendRight <em>AI</em></div>
+<nav id="nav"><button data-page="0" class="active"><i data-icon="home"></i>Overview</button><button data-page="1"><i data-icon="agents"></i>Agent room</button><button data-page="3"><i data-icon="shield"></i>Evidence</button></nav>
+<div class="group"><button class="round" id="settings" title="Customize dashboard" aria-label="Customize dashboard"><i data-icon="palette"></i></button><button class="round" id="night" title="Toggle night mode" aria-label="Toggle night mode"><i data-icon="moon"></i></button><button id="avatar" aria-label="Edit profile">AK</button></div>
+</div></header>
+<main class="shell">
+<div class="row heading"><div><div class="group"><h1>Campaign studio</h1><span id="mode">Practice data</span></div>
+<button id="briefBtn"><i data-icon="headphones"></i><span id="current"></span><i data-icon="down"></i></button></div>
+<div class="group actions"><button id="deskBtn"><i data-icon="agents"></i>Holo Desk</button><button id="import"><i data-icon="upload"></i>Import</button><input type="file" id="file" accept=".json" hidden><button id="approve" class="primary"><i data-icon="download"></i>Approve & export</button></div></div>
+<div class="layout"><div class="work">
+<section class="hero"><div class="orbit"></div><button id="robot" aria-label="Open Kaelix desk" title="Open Kaelix desk"><canvas id="particles"></canvas><!--MASCOT--></button>
+<div id="metrics"></div></section>
+<section class="adjust"><div><div class="row"><label for="budget"><i data-icon="wallet"></i>Budget</label><button id="editBudget"></button></div><input id="budget" type="range" min="10000" max="3000000" step="1000"><div class="row"><small>₹10k</small><small>₹30L</small></div></div>
+<div><div class="row"><label for="risk"><i data-icon="gauge"></i>Risk preference</label><strong id="profile"></strong></div><input id="risk" type="range" min="0" max="60" step="1"><div class="row"><small>Growth</small><small>Conservative</small></div></div></section>
+<button id="signal" hidden></button><div id="diff"></div>
+<section id="analysis"><div class="row"><h2 id="sectionName">Creator mix</h2><div class="group"><button class="tiny" id="undo" title="Undo last change" disabled><i data-icon="undo"></i>Undo</button><button class="tiny" id="reset">Reset</button></div></div>
+<div id="tabs"></div><div id="content"></div></section>
+</div>
+<aside><section id="chat"><div class="row chatTop"><div class="group"><div class="face"><span></span></div><div><h2 id="agentName">Kaelix</h2><button id="connection"><b></b><span id="connectionName">On-device assistant</span></button></div></div>
+<div class="group"><button id="clean" title="Clear chat" aria-label="Clear chat"><i data-icon="trash"></i></button><button id="expand" title="Expand or shrink chat" aria-label="Expand or shrink chat"><i data-icon="expand"></i></button></div></div>
+<div id="messages" role="log" aria-live="polite"></div>
+<div id="suggest"></div>
+<form id="send"><input id="cmd" maxlength="550" autocomplete="off" aria-label="Ask Kaelix" placeholder="Ask Kaelix anything…"><button type="button" id="talk" aria-label="Speak replies" title="Speak replies" aria-pressed="false"><i data-icon="sound"></i></button><button type="button" id="listen" aria-label="Dictate a question" title="Dictate a question"><i data-icon="mic"></i></button><button class="primary" aria-label="Send message"><i data-icon="send"></i></button></form>
+<div class="chatFoot"><span id="chatStatus">Local tools · no cloud calls</span><button id="connect">AI settings</button></div><div id="telemetry"></div>
+</section>
+<section class="health"><div class="row"><h2>Plan checks</h2><span class="pass" id="badge"></span></div><div id="checks"></div></section>
+</aside></div>
+<footer><span id="source">Cached solver tests · No real creator data</span> · Past posts suggest what may work; they do not prove what will.</footer></main>
+<button id="mobileChat" class="primary"><i data-icon="chat"></i> Chat</button><div id="shade"></div>
+<div id="deck"><div class="row" id="deskBar"><div class="brand"><i data-icon="agents"></i><span id="deskTitle">Kaelix</span><em>HOLO</em></div><div class="group"><span>Virtual desk</span><button id="exitDesk">← Dashboard</button></div></div>
+<div id="stage"><video id="deskVideo" muted autoplay playsinline></video><div id="floor"></div><div id="deskInfo"></div><div id="deskStatus" role="status"></div><div id="deskTools"><button id="camera">Camera</button><label>Size <input id="size" type="range" min="40" max="140" value="100"></label><button id="center">Recenter</button></div></div></div>
+<dialog id="panel"><div class="row"><h2 id="panelTitle"></h2><button id="close" aria-label="Close">✕</button></div><div id="panelBody"></div></dialog>
+<script>
+/*ENGINE*/
+const $=id=>document.getElementById(id),fmt=x=>Math.round(x).toLocaleString('en-IN'),money=x=>'₹'+fmt(x),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const paths={mic:'M9 6a3 3 0 016 0v6a3 3 0 01-6 0zM5 11a7 7 0 0014 0m-7 7v4m-3 0h6',sound:'M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14',home:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',agents:'M6 7h12a3 3 0 013 3v7a3 3 0 01-3 3H6a3 3 0 01-3-3v-7a3 3 0 013-3M12 7V3m-1 0h2M8 12v3m8-3v3M1 12v4m22-4v4',shield:'M12 2l9 4v6q-1 7-9 10-8-3-9-10V6zM8 12l3 3 5-6',palette:'M12 2a10 10 0 100 20c4 0-2-6 4-6h2c7 0 4-14-6-14zM7 9h.5m4-3h.5m4 3h.5M6 14h.5',moon:'M21 14a9 9 0 01-11-11A9.5 9.5 0 1021 14Z',headphones:'M3 15v-3a9 9 0 0118 0v3M3 14q0-2 4-2v8q-4 1-4-2zM21 14q0-2-4-2v8q4 1 4-2z',down:'M6 9l6 6 6-6',upload:'M12 16V3M6 9l6-6 6 6M3 15v5h18v-5',download:'M12 3v13M6 10l6 6 6-6M3 16v5h18v-5',wallet:'M20 8H5a2 2 0 010-4h13v4M3 6v13h17V8m0 4h-6v4h6',gauge:'M3 18a10 10 0 1118 0H3ZM12 15l5-6M6 11l1 1m5-5v1',undo:'M3 10h11a6 6 0 010 12h-4M8 5l-5 5 5 5',expand:'M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5',trash:'M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3m-5 4v7m4-7v7',send:'M12 20V4M5 11l7-7 7 7',chat:'M3 4h18v13H9l-6 4z',spark:'M10 4Q10 13 2 13Q10 13 10 22Q10 13 18 13Q10 13 10 4ZM19 2v6m-3-3h6',eye:'M2 12q10-15 20 0-10 15-20 0M15 12a3 3 0 11-6 0 3 3 0 016 0',people:'M14 21v-2a6 5 0 00-12 0v2m10-14a4 4 0 11-8 0 4 4 0 018 0M16 4q6 4 0 7m1 4q5 0 5 6',post:'M3 4h18v16H3zM10 9l5 3-5 3z',trend:'M2 17l7-7 5 5 8-10m-7 0h7v7',pie:'M10 3a9 9 0 1011 11H10zM14 2v8h8a9 9 0 00-8-8Z'};
+const icon=k=>'<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+const hosted=document.documentElement.hasAttribute('data-hosted')||location.protocol.startsWith('http')&&!['localhost','127.0.0.1'].includes(location.hostname);
+let remote=false;
+async function scoreBrief(q){
+ if(!remote)return q;
+ let rev=version;
+ let res=await fetch('/api/brief-scores',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({brief:q.brief,avoid:q.avoid}),signal:AbortSignal.timeout(6000)});
+ if(!res.ok)throw Error('Matching unavailable');
+ q.match=await res.json();if(version!==rev)throw Error('Plan changed');return q
+}
+let p={...defaults},pool=hosted?[]:cases,r,tab=0,ms,report=null,ledger=[],dirty=false,stack=[],version=0,opt={name:'Aryan',bot:'Kaelix',theme:'violet',dark:false,compact:false,still:false};
+const metricWord=()=>report?.metric||'views';
+try{Object.assign(opt,JSON.parse(localStorage.getItem('sr-holo1')||'{}'))}catch{}
+function personalize(){
+ document.body.dataset.theme=opt.theme;
+ for(let k of ['dark','compact','still'])document.body.classList.toggle(k,!!opt[k]);
+ $('deskTitle').textContent=opt.bot;redraw();$('avatar').textContent=opt.name==='Aryan'?'AK':opt.name.slice(0,2).toUpperCase();$('agentName').textContent=opt.bot;$('cmd').placeholder='Ask '+opt.bot+' about this plan…';
+ try{localStorage.setItem('sr-holo1',JSON.stringify(opt))}catch{}
+}
+function openPanel(title,html){$('panelTitle').textContent=title;$('panelBody').innerHTML=html;$('panel').showModal()}
+$('close').onclick=()=>$('panel').close();
+$('night').onclick=()=>{opt.dark=!opt.dark;personalize()};
+$('settings').onclick=$('avatar').onclick=()=>{
+ openPanel('Make it yours','<p>Choose your color palette</p><div class="swatches">'+['violet','ocean','coral','forest'].map((s,i)=>'<button data-theme="'+s+'" aria-pressed="'+(s===opt.theme)+'" style="--sw:'+['#7346f6','#0479cd','#d83a6b','#00836c'][i]+'">'+s+'</button>').join('')+'</div><label>Your name<input id="yourName" maxlength="20" value="'+esc(opt.name)+'"></label><label>Assistant name<input id="botName" maxlength="16" value="'+esc(opt.bot)+'"></label>'+['dark','compact','still'].map((k,i)=>'<label class="toggle"><input type="checkbox" id="'+k+'" '+(opt[k]?'checked':'')+'>'+['Night mode','Compact rows','Reduce motion'][i]+'</label>').join('')+'<button class="primary" id="save">Save preferences</button>');
+ document.querySelectorAll('.swatches button').forEach(b=>b.onclick=()=>{opt.theme=b.dataset.theme;personalize();document.querySelectorAll('.swatches button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('save').onclick=()=>{opt.name=$('yourName').value.trim()||'Aryan';opt.bot=$('botName').value.trim()||'Kaelix';for(let k of ['dark','compact','still'])opt[k]=$(k).checked;personalize();$('panel').close();hello()}
+}
+$('briefBtn').onclick=$('editBudget').onclick=()=>{
+ openPanel('Edit campaign','<form id="briefForm"><label>Product & audience<textarea id="brief" maxlength="250" required>'+esc(p.brief)+'</textarea></label><div class="group">'+['Gaming headset','Keyboard','Earbuds'].map(s=>'<button type="button" class="tiny">'+s+'</button>').join('')+'</div><label>Budget in rupees<input id="exact" type="number" min="1" max="3000000" value="'+p.budget+'" required></label><label>Avoid keywords<input id="avoid" maxlength="500" value="'+esc(p.avoid)+'"></label><label>Maximum posts per creator<input id="lim" type="number" min="1" max="3" required value="'+p.max+'"></label><button class="primary">Update plan</button></form>');
+ document.querySelectorAll('#briefForm .tiny').forEach(b=>b.onclick=()=>$('brief').value=b.textContent+' for students');
+ $('briefForm').onsubmit=async e=>{e.preventDefault();try{let q=await scoreBrief({...p,brief:$('brief').value,avoid:$('avoid').value,budget:+$('exact').value,max:+$('lim').value});if($('panel').open){run(q);$('panel').close()}}catch{alert('Could not refresh matches. Your previous plan is unchanged.')}}
+}
+function drawSlider(k,n){
+ let input=$(k);input.value=n;input.style.setProperty('--pct',100*(input.value-input.min)/(input.max-input.min)+'%');
+ if(k==='budget')$('editBudget').textContent=money(n);else $('profile').textContent=n<20?'Growth':n>40?'Conservative':'Balanced'
+}
+function run(q,compare=true,remember=true){
+ version++;preview=null;document.querySelectorAll('[data-ask="Apply preview"]').forEach(b=>b.remove());let old=compare?r:null;
+ if(remember&&compare){stack.push(p);if(stack.length>30)stack.shift()}
+ if(!compare)stack=[];
+ $('undo').disabled=!stack.length;
+ p=q;let start=performance.now();r=solve(pool,p);ms=(performance.now()-start).toFixed(1);
+ $('current').textContent=p.brief;$('approve').disabled=!r;$('approve').innerHTML=icon('download')+'Approve & export';
+ drawSlider('risk',p.risk);drawSlider('budget',p.budget);
+ $('diff').innerHTML='';
+ if(!r){
+ let b=minimum(pool,p);$('metrics').innerHTML='<h2>No feasible plan</h2><p>'+(b?'Raise the budget to at least '+money(b)+' to meet the four-creator minimum and '+p.share+'% cap.':'Too few eligible creators. Review the brief and exclusions.')+'</p>';
+ }else{
+ let a=r.a;
+ $('metrics').innerHTML='<div class="overline">Allocated budget <span>'+((r.spend/p.budget)*100).toFixed(1)+'% used</span></div><div class="big">'+money(r.spend)+'</div><div class="leftover">'+money(p.budget-r.spend)+' remaining of '+money(p.budget)+'</div><div class="stats">'+[['eye',pool===cases?'Test views':'Model '+metricWord(),fmt(r.views)],['people','Creators',a.length],['post','Posts',sum(a,x=>x.k)]].map(([k,l,v])=>'<div><span>'+icon(k)+l+'</span><strong>'+v+'</strong></div>').join('')+'</div>';
+ if(old){
+ let changes=[...new Set([...old.a,...a].map(x=>x.c.id))].map(id=>[id,...[old.a,a].map(l=>l.find(x=>x.c.id===id)?.k||0)]).filter(([id,l,h])=>l!==h);
+ $('diff').innerHTML='<details class="changes"><summary>Before → After &nbsp; '+money(old.spend)+' → '+money(r.spend)+' · '+fmt(old.views)+' → '+fmt(r.views)+' '+metricWord()+'</summary>'+esc(changes.map(([id,l,h])=>id+' '+l+'→'+h).join(' · ')||'Same post allocation')+'</details>'}
+ }
+ let checks=['Within '+money(p.budget),'At least 4 creators','Up to '+p.mega+' mega creators','Max '+p.max+' posts each',p.share+'% individual cap'];
+ $('checks').innerHTML=checks.map(c=>'<div>'+(r?'✓':'–')+' &nbsp;'+c+'</div>').join('');
+ $('badge').textContent=r?'5/5 passed':'No plan';
+ const bestMid=Math.max(0,...(r?.a||[]).filter(x=>x.c.subs<250000).map(x=>x.v/x.cost));
+ ledger=pool.filter(c=>fit(c,p)&&!p.drop.includes(c.id)&&((c.trend>1&&c.veto)||(!c.veto&&!r?.a.some(x=>x.c===c)&&(c.lo<c.v*.5||(c.subs>=250000&&bestMid>2*c.v/rate(c.subs))))));
+ let lead=ledger[0];$('signal').hidden=!lead||!r;
+ if(lead)$('signal').textContent='Agent debate   ·   '+lead.id+'   '+(lead.veto?'Trend lift ×'+lead.trend.toFixed(2)+' blocked by audit':lead.lo<lead.v*.5?'Lower estimate falls below half the forecast':'Smaller creators offer better value')+'   →';
+ $('signal').onclick=()=>{tab=1;render();$('analysis').scrollIntoView({block:'start'})};
+ if(!pool.length)$('metrics').innerHTML='<h2>Approved dataset pending</h2><p>Import a campaign file or connect an approved snapshot to start.</p>';
+ tab=0;render();tips();deskInfo();$('telemetry').textContent='Solver '+ms+' ms · 0 tokens · $0 / ₹0'
+}
+function render(){
+ $('sectionName').textContent=['Creator mix','Agent room','Rejected creators','Evidence'][tab];
+ document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',+b.dataset.page===(tab===2?1:tab)));
+ $('tabs').innerHTML=['Allocation','Debate · '+ledger.length,'Rejected','Trust'].map((n,i)=>'<button class="'+(tab===i?'active':'')+'" data-i="'+i+'">'+n+'</button>').join('');
+ let reject=pool.filter(c=>!r?.a.some(x=>x.c===c)).sort((a,b)=>(options(b,p)[0]?.score||0)/rate(b.subs)-(options(a,p)[0]?.score||0)/rate(a.subs)),out='';
+ if(tab===3){
+ out='<h2>Our plan vs. Most-Followed</h2><div class="note">'+(report?.backtest?esc(report.backtest):'Not yet measured. Five historical plan dates and realized views are required for a fair comparison.')+'</div><h2>Evidence & limits</h2><p>Coverage of 80% intervals · '+esc(report?.coverage??'Not yet measured')+'<br>Leakage checks · '+esc(report?.checks??'No verified run loaded')+'</p><br><p>Rules check total budget, four or more creators, at most two mega creators, up to three posts each and a 35% individual cap. Edits can tighten these limits.</p><br><p>Portfolio percentiles use 2,000 independent scenario draws with clipped tails. Row ranges scale per-post bounds by estimated fill, trend and audit weight. They are scenario bounds, not measured portfolio coverage. Topic matching uses title terms and available model scores. Audit flags require human review.</p><br><p class="muted">'+esc($('source').textContent)+' · Backtests refer to the original brief. Live edits change the allocation using frozen estimates.</p>'
+ }else if(!r)out='<h2>Adjust the brief to generate a plan.</h2>';
+ else if(tab===0){
+ let peak=Math.max(1,...r.a.map(x=>x.h));
+ let mw=metricWord(),mc=mw[0].toUpperCase()+mw.slice(1);
+ out='<div class="grid head"><span>Creator</span><span>Posts</span><span>Spend</span><span>'+mc+' & range</span><span>Trust</span><span></span></div>'+r.a.map(({c,k,cost,v,l,h},i)=>{
+ let col=['#8456ed','#fa9251','#16bba4','#f06599','#558af9','#c7a025'][i%6];
+ return '<details style="--col:'+col+'"><summary class="grid"><span class="creator"><b>'+icon(['headphones','post','agents','spark','trend','pie'][i%6])+'</b>'+esc(c.id)+'</span><span>'+k+'</span><span>'+money(cost)+'</span><span>'+fmt(v)+'<span class="range"><i style="left:'+100*l/peak+'%;width:'+100*(h-l)/peak+'%"></i><b style="left:'+100*v/peak+'%"></b></span></span><span><em class="pass">'+fmt(c.trust*100)+'%</em></span>'+icon('down')+'</summary><div class="note">Intel · '+fmt(c.v)+' '+mw+' per slot × '+c.fill[k-1].toFixed(2)+' expected posts. Trend Scout × '+c.trend.toFixed(2)+'. Auditor weight '+fmt(c.trust*100)+'%. '+esc(c.flag)+'<br>Scenario range '+fmt(l)+' – '+fmt(h)+' '+mw+' · '+money(rate(c.subs))+' per post.<br><button class="tiny" data-ask="Drop '+esc(c.id)+'">Drop '+esc(c.id)+' & replan</button></div></details>'
+ }).join('');
+ let [l,m,h]=simulate(r);out+='<div class="note">Portfolio scenarios · P10–P90 &nbsp; '+fmt(l)+' – '+fmt(h)+' '+mw+'<br>Cost / 1k '+mw+' · '+(r.views?money(1000*r.spend/r.views):'—')+' · Solver '+ms+' ms</div>'
+ }else{
+ let list=tab===1?ledger.slice(0,5):reject.slice(0,5);
+ out='<h2>'+(tab===1?'Where the signals disagree':'Why these creators missed the cut')+'</h2>'+list.map(c=>'<div class="note"><b>'+esc(c.id)+' · '+(c.veto?'Trend vs. audit':tab===1?(c.lo<c.v*.5?'Reach vs. downside':'Scale vs. efficiency'):'Allocation review')+'</b><br>Intel estimates '+fmt(c.v)+' per post with a lower bound of '+fmt(c.lo)+'. Trend Scout × '+c.trend.toFixed(2)+'. Auditor weight '+fmt(100*c.trust)+'%.<br><strong>Decision · </strong>'+esc(why(pool,p,r,c))+'</div>').join('')+(list.length?'':'No cases for this plan.')
+ }
+ $('content').innerHTML=out
+}
+$('tabs').onclick=e=>{if(e.target.dataset.i){tab=+e.target.dataset.i;render()}};
+$('nav').onclick=e=>{let b=e.target.closest('button');if(b){tab=+b.dataset.page;render();if(tab)$('analysis').scrollIntoView({block:'start'});else scrollTo(0,0)}};
+$('reset').onclick=()=>{run({...defaults});say('Reset to the headset brief and ₹10 lakh budget.')};
+function undo(){if(!stack.length)return 'No more changes to undo.';run(stack.pop(),true,false);return 'Restored the previous plan. '+summary()}
+$('undo').onclick=()=>say(undo());
+for(let k of ['budget','risk']){
+ $(k).oninput=e=>{drawSlider(k,+e.target.value);$('approve').disabled=!r||+e.target.value!==p[k]};
+ $(k).onchange=e=>run({...p,[k]:+e.target.value})
+}
+$('import').onclick=()=>$('file').click();
+$('approve').onclick=()=>{if(!r||dirty||!check(r.a,p))return;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({approved:new Date(),test:pool===cases,brief:p,spend:r.spend,views:r.views,solveMs:ms,scenarioP10P50P90:simulate(r),allocation:r.a.map(({c,...x})=>({id:c.id,...x})),debate:ledger.map(c=>({id:c.id,trend:c.trend,trust:c.trust,central:c.v,lower:c.lo,flag:c.flag,resolution:why(pool,p,r,c)}))},null,2)],{type:'application/json'}));a.download=pool===cases?'TEST-plan.json':'plan.json';a.click();$('approve').textContent='Approved ✓ · Export again'};
+$('file').onchange=async e=>{try{await loadPool(JSON.parse(await e.target.files[0].text()))}catch{alert('Invalid data. Choose the JSON produced by run_all.py.')}};
+async function loadPool(data,isPublic=false){let a=data.pool;
+ if(isPublic)a.forEach(c=>c.titles=['']);
+ if(!Array.isArray(a)||!a.length||a.length>700||new Set(a.map(c=>c.id)).size!==a.length||!a.every(c=>typeof c.id==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(c.id)&&typeof c.veto==='boolean'&&Array.isArray(c.titles)&&c.titles.length&&c.titles.every(t=>typeof t==='string')&&Array.isArray(c.fill)&&c.fill.length===3&&c.fill.every((x,i)=>x<=i+1&&(!i||(x>=c.fill[i-1]&&x-c.fill[i-1]<=c.fill[i-1]-(c.fill[i-2]||0)+1e-8)))&&[c.subs,c.lo,c.v,c.hi,c.trust,c.trend,c.active,...c.fill].every(x=>Number.isFinite(x)&&x>=0&&x<1e14)&&c.trust<=1&&c.trend<=2))throw Error();
+ let previous=remote;remote=isPublic;let q={...defaults};delete q.match;
+ try{await scoreBrief(q)}catch(err){remote=previous;throw err}
+ defaults.match=q.match;pool=a;report=data;$('mode').textContent=isPublic?data.checks:'Local import';$('source').textContent=(isPublic?'Derived snapshot · ':'Imported pool · ')+a.length+' records · '+(data.date||'date unknown');run(q,false);hello()
+ }
+let backend='',llm=false,lastId='',busy=false,chatSession=0,preview=null;
+function say(s,user=false){
+ let b=document.createElement('div');b.className=user?'user bubble':'bubble';b.textContent=s;$('messages').append(b);$('messages').scrollTop=$('messages').scrollHeight;return b
+}
+function summary(){if(!pool.length)return 'Waiting for an approved dataset. Import a campaign file to begin.';if(!r){let b=minimum(pool,p);return b?'No valid plan. Try at least '+money(b)+'.':'Too few eligible creators. Change your brief or reset.'}
+ return money(r.spend)+' allocated across '+r.a.length+' creators and '+sum(r.a,x=>x.k)+' posts. '+money(p.budget-r.spend)+' left.'}
+function hello(){
+ chatSession++;preview=null;lastId='';$('messages').replaceChildren();say('Hey '+opt.name+'! I’m '+opt.bot+', your campaign co-pilot. '+(r?'I’ve selected '+r.a.length+' creators for this '+(pool===cases?'test ':'')+'plan. Want to explore it together?':summary()));
+ if(r){let x=r.a[0];say(x.c.id+' leads with '+fmt(x.v)+' weighted views. Ask why, or preview a new budget below.')}
+ if(pool===cases)say('Try “Budget 6 lakh karo” or “Compare C01 and C05”. Use AI settings for open-ended chat.')
+}
+function tips(){
+ let c=pool.find(c=>!r?.a.some(x=>x.c===c)&&!c.veto&&fit(c,p));
+ $('suggest').innerHTML=(r?['Who gives best value?',c?'Why not '+c.id+'?':'Check my plan',p.budget===600000?'What if 10L?':'What if 6L?']:['Reset','Help']).map((s,i)=>'<button data-ask="'+esc(s)+'">'+icon(['spark','chat','wallet'][i])+esc(s)+'</button>').join('')
+}
+function explain(c){
+ if(!r)return summary();lastId=c.id;
+ let x=r.a.find(x=>x.c===c);
+ return c.id+' · '+(x?x.k+(x.k===1?' post for ':' posts for ')+money(x.cost)+'. '+fmt(x.v)+' weighted views, '+fmt(100*c.fill[x.k-1]/x.k)+'% expected fill, '+fmt(100*c.trust)+'% audit weight and a '+c.trend.toFixed(2)+'× trend factor.':why(pool,p,r,c))
+}
+function tool(label){
+ if(!label)return;
+ if(label==='help'&&pool!==cases)return 'Try “What if 6L?”, “Lower risk”, “Undo”, or ask about a creator by ID.';if(label==='help')return 'Try “What if 6L?”, “Why not C07?”, “Compare C01 and C05”, “Budget 6L”, “Drop C01”, “Lower risk”, “Undo” or “Reset”. I can also explain your forecast and rules.';
+ if(!r)return summary();
+ let a=r.a;
+ if(label==='summary')return summary();
+ if(label==='rules')return 'All five checks passed. Budget '+money(p.budget)+', at least four creators, at most '+p.mega+' mega creators, '+p.max+' posts per creator and a '+p.share+'% cap ('+money(p.budget*p.share/100)+').';
+ if(label==='range'){let [l,m,h]=simulate(r);return 'Across 2,000 scenarios, the middle 80% spans '+fmt(l)+' to '+fmt(h)+' weighted views. Independent draws can miss shared shocks. Actual coverage is unmeasured.'}
+ if(label==='efficient'){
+ let x=[...a].sort((a,b)=>b.v/b.cost-a.v/a.cost)[0];lastId=x.c.id;
+ return x.v?lastId+' has the lowest cost per 1,000 weighted views among the picks at '+money(1000*x.cost/x.v)+'. The full plan averages '+money(1000*r.spend/r.views)+'. This measures views, not sales.':'There are no positive view estimates.'
+ }
+ if(label==='risk'){
+ let x=[...a].sort((a,b)=>(b.v-b.l)-(a.v-a.l))[0];lastId=x.c.id;
+ return lastId+' has the largest downside gap, '+fmt(x.v-x.l)+' views below its central estimate. Try “Lower risk” to give steadier options more weight.'
+ }
+ if(label==='debate'){tab=1;render();return ledger.length?ledger.length+' conflicts. '+explain(ledger[0]):'No current conflicts.'}
+}
+async function respond(s){
+ let text=s.toLowerCase().replace(/[.!?]+$/,'').trim();
+ if(text==='undo')return undo();
+ if(/^(?:show |open |go to )?(?:the )?(?:dashboard|studio)$/.test(text)){desk(false);return 'Dashboard ready.'}
+ if(/^(?:show |open |go to )?(?:the )?(?:hologram|desk mode)$/.test(text)){desk(true);return 'Drag me to move or adjust the size slider.'}
+ if(/^(?:make (?:it|the plan) (?:much )?safer|risk kam karo|kam risk)$/.test(text))text='lower risk';
+ text=text.replace(/^(?:budget )?([0-9.]+) ?(?:lakh|lac|l) (?:kar do|karo|ka budget)$/,'budget $1L').replace(/avoid mega creators/,'no mega creators').replace(/(\d) lakhs?\b/,'$1L');
+ if(text==='tell me a joke'&&!llm)return 'Why did the headset skip the team meeting? It was already on mute.';
+ if(/^(?:show|explain) (?:my )?(?:latest )?changes$/.test(text))return $('diff').innerText||'No changes yet.';
+
+ if(/^(?:what if|preview|try|simulate)\b/.test(text)){
+ let request=text.replace(/^(?:what if|preview|try|simulate)\s*(?:we |i )?(?:only )?(?:had |have |spend |spent |use )?(?:a )?/,'').replace(/ budget$/,'');
+ if(/^[₹0-9]/.test(request))request='budget '+request;
+ let q=edit(request,p,pool),alt=solve(pool,q);
+ if(!alt){let b=minimum(pool,q);return 'No change. '+(b?'You need at least '+money(b)+' for that mix.':'Too few creators match.')}
+ preview={q,version};
+ let delta=alt.views-(r?.views||0);
+ return 'Preview · '+money(alt.spend)+' across '+alt.a.length+' creators, '+fmt(alt.views)+' weighted views.'+(r?' That’s '+fmt(Math.abs(delta))+(delta>=0?' more':' fewer')+' than now.':'')+' Your plan is unchanged.'
+ }
+ if(/^(apply|apply preview|use that)$/.test(text)){
+ if(!preview||preview.version!==version)return 'That preview is no longer current. Ask “What if 6L?” to start a new one.';
+ run(preview.q);return 'Applied the preview. '+summary()
+ }
+ if(/^(hi|hey|hello|yo|bro|namaste)\b/.test(text)&&text.split(' ').length<=2)return 'Hey '+opt.name+'! Want to compare options? Ask “What if 6L?” and I’ll calculate the impact without changing your plan.';
+ if(/^(?:how much|what).*(?:left|unspent|remaining|budget)/.test(text))return summary();
+ if(/^(?:can you |please )?(reduce|cut|increase|raise) (?:the |my )?budget by \d+%$/.test(text)){
+ let n=parseInt(text.match(/(\d+)%/)[1]);if(!n||n>100)return 'Choose a percentage from 1 to 100.';
+ text='budget '+Math.round(p.budget*(1+(/reduce|cut/.test(text)?-n:n)/100))
+ }
+ text=text.replace(/^(?:can you |please )(?=set |cut |drop |reduce |make |budget )/,'').replace('my budget','the budget');
+ if(/^budget (rules|summary|breakdown)$/.test(text))return tool(text.includes('rules')?'rules':'summary');
+ if(/^(drop|exclude) (it|them|that one)$/.test(text)&&lastId)text='drop '+lastId;
+ if(/^(reset|drop |exclude |no |don.t use |max|make |lower risk|set |cut |reduce |budget |switch |conservative$|growth$|balanced$|aggressive$)/.test(text)){
+ try{let q=edit(text,p,pool);run(q);return 'Updated. '+summary()+' Say “Undo” to go back.'}catch(e){if(!llm)throw e}
+ }
+ let ids=new Set(text.match(/[a-z0-9_-]+/g)||[]),matches=pool.filter(c=>ids.has(c.id.toLowerCase()));
+ if(matches.length&&!(/(?:drop|replace|remove|exclude|avoid)/.test(text)&&llm))return matches.slice(0,2).map(explain).join('\n\n');
+ if(lastId&&/^(why|what about (it|them)|explain more)$/.test(text))return explain(pool.find(c=>c.id===lastId));
+ let intent=classify(s);
+ if(!llm&&intent==='creative')return 'Creative direction for '+p.brief+' — open with a frustrating moment, show the product solving it in a continuous take, then invite viewers to suggest the next test. Ask for honest trade-offs and a clear sponsorship disclosure.';
+ if(!llm||!['OpenAI','Gemini'].includes(backend)){let answer=tool(intent);if(answer)return answer}
+ if(llm){
+ try{
+ let requestVersion=version;let evidence=ledger.slice(0,5).map(c=>c.id+' · '+(r?why(pool,p,r,c):summary()));
+ let res=await fetch('/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:s,evidence,figures:{budget:p.budget,risk:p.risk,share:p.share,views:r?.views,spend:r?.spend,unspent:r?p.budget-r.spend:undefined,posts:r?sum(r.a,x=>x.k):undefined,creators:r?.a.length},context:[...$('messages').children].slice(-5,-1).map(b=>b.textContent.slice(0,360)),brief:p.brief.slice(0,250),plan:summary()}),signal:AbortSignal.timeout(35000)});
+ if(res.status===429)return 'AI request limit reached. Local commands are still available.';if(!res.ok)throw Error();let data=await res.json();
+ if(requestVersion!==version||!llm)return 'Plan or connection changed. Please ask again.';
+ if(data.telemetry){
+ let t=data.telemetry;$('telemetry').textContent=t.llm_model+' · '+t.latency_ms+' ms · '+t.input_tokens+' in / '+t.output_tokens+' out · '+'$'+t.cost_usd.toFixed(6)+' ≈ ₹'+t.cost_inr.toFixed(4)
+ }
+ if(data.intent==='conflict'&&evidence[data.index])return evidence[data.index];
+ if(data.brief||Object.keys(data.patch||{}).length){
+ let q={...p},patch=data.patch||{};
+ for(let k of ['budget','risk','max','share','mega'])if(patch[k]!=null)q[k]=patch[k];
+ if(patch.exclude){let c=pool.find(c=>c.id.toLowerCase()===patch.exclude.toLowerCase());if(!c)return 'Check the creator ID.';q.drop=[...q.drop,c.id]}
+ if(data.brief){let b=data.brief;q.brief=[b.product,b.audience,...b.target_topics].filter(Boolean).join(' ').slice(0,250);q.goal=b.goal;q.avoid=[p.avoid,...b.avoid_topics].join(', ')}
+ if(data.brief)await scoreBrief(q);if(requestVersion!==version)return 'Plan changed. Please ask again.';let alt=solve(pool,q);if(!alt)return 'That proposal does not produce a valid plan. Try a broader topic or a larger budget.';
+ preview={q,version};return 'Preview · '+q.brief+' · budget '+money(q.budget)+' · max '+q.max+' posts · '+q.mega+' mega · '+q.share+'% cap · risk '+q.risk+' · excludes '+(q.drop.join(', ')||'none')+' · avoid '+q.avoid+'\n'+money(alt.spend)+' allocated, '+fmt(alt.views)+' weighted views.'
+ }
+ if(data.intent==='advice'&&data.reply)return backend+' · '+data.reply;
+ let result=tool(data.intent);if(result)return result;
+ }catch{setModel(false);return 'Model unavailable. '+(tool(intent)||tool('help'))}
+ }
+ return 'I couldn’t match that request. '+tool('help')
+}
+async function ask(s){
+ if(!s||busy)return;busy=true;let v=version,session=chatSession;say(s,true);$('cmd').value='';$('chat').classList.add('thinking');
+ let result,started=performance.now();$('telemetry').textContent='';
+ try{let pending=respond(s);v=version;result=await pending}catch(err){result=err.message}
+ if(session===chatSession){
+ if(!$('telemetry').textContent)$('telemetry').textContent='Tools · '+(performance.now()-started).toFixed(1)+' ms · 0 tokens · $0 / ₹0';if(v===version)speak(result);deskInfo();
+ let bubble=say(v===version?result:'The plan changed during my reply. Ask again for current figures.');
+ if(result?.startsWith('Preview ·')&&v===version){
+ document.querySelectorAll('[data-ask="Apply preview"]').forEach(b=>b.remove());
+ let b=document.createElement('button');b.className='primary';b.dataset.ask='Apply preview';b.textContent='Apply preview →';bubble.append(document.createElement('br'),b);$('messages').scrollTop=$('messages').scrollHeight;
+ }
+ }
+ busy=false;$('chat').classList.remove('thinking')
+}
+$('send').onsubmit=e=>{e.preventDefault();ask($('cmd').value.trim())};
+document.addEventListener('click',e=>{let b=e.target.closest('[data-ask]');if(b)ask(b.dataset.ask)});
+function setModel(state){llm=state;deskInfo();$('connectionName').textContent=state?backend+' enabled':'On-device assistant';$('chatStatus').textContent=state?'Tools + '+backend:'Local tools · no cloud calls'}
+$('connection').onclick=$('connect').onclick=()=>{
+ openPanel('Assistant settings','<p>Built-in tools answer plan questions, compare creators and change the budget offline. They use intent matching and the solver.</p><p>Start_Local_AI.cmd runs a small model on your CPU. Start_Studio.cmd enables Gemini or OpenAI with your server key. Start_Kaelix.cmd uses local Ollama. Connected chat may send questions, recent messages, the campaign brief, plan summary and conflict IDs to the selected provider. Cloud use may cost money. Review proposed changes before applying.</p><button class="primary" id="enable">'+(llm?'Disconnect model':'Choose model')+'</button><p id="notice"></p>');
+ $('enable').onclick=async()=>{if(llm){setModel(false);$('panel').close();return}
+ try{
+ if(location.protocol==='file:')throw Error();
+ let res=await fetch('/model');let d=await res.json();if(!d.model)throw Error();backend=d.provider||'Ollama';if(!confirm('Enable '+backend+' ('+d.model+')? '+(['OpenAI','Gemini'].includes(d.provider)?'This sends chat and campaign context to '+backend+' and may incur API charges.':'Uses the local server.')))return;
+ setModel(true);$('panel').close();say(backend+' enabled for '+d.model+'. Ask me an open question.')
+ }catch{$('notice').textContent='No provider configured. Use the server address from the ZIP launcher. Offline chat is ready.'}}
+}
+function zoom(){document.body.classList.toggle('zoom');if(document.body.classList.contains('zoom'))$('cmd').focus()}
+$('clean').onclick=hello;$('expand').onclick=$('shade').onclick=$('mobileChat').onclick=zoom;
+$('robot').onclick=()=>{if(innerWidth<901)zoom();else $('cmd').focus()};
+document.onkeydown=e=>{if(e.key==='Escape'&&!$('panel').open){if(inDesk())desk(false);else document.body.classList.remove('zoom')}};
+/*HOLO*/
+if(hosted){$('mode').textContent='Awaiting data';$('source').textContent='No snapshot loaded'}
+personalize();run(p,false);hello();
+if(location.protocol.startsWith('http'))(async()=>{
+ for(let path of hosted?['/api/studio']:['/api/studio','/api/private-studio']){
+ try{let res=await fetch(path);if(!res.ok)continue;let data=await res.json();if(version===1)await loadPool(data,path==='/api/studio');return}catch{}
+ }
+})();
+</script></body></html>

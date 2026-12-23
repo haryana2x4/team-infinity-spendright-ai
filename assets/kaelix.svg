@@ -1,0 +1,44 @@
+<svg viewBox="0 0 390 296" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kaelix, a floating robot wearing cyan headphones">
+<defs>
+<radialGradient id="shell" cx=".35" cy=".18" r=".84"><stop stop-color="#fff"/><stop offset=".5" stop-color="#d5faff"/><stop offset=".8" stop-color="#86cafa"/><stop offset="1" stop-color="#6261d1"/></radialGradient>
+<linearGradient id="glass" x2="0.3" y2="1"><stop stop-color="#514c85"/><stop offset=".35" stop-color="#252044"/><stop offset=".85" stop-color="#100f2e"/><stop offset="1" stop-color="#3e337e"/></linearGradient>
+<linearGradient id="band" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#baffff"/><stop offset=".42" stop-color="#45faff"/><stop offset=".85" stop-color="#41a6ff"/><stop offset="1" stop-color="#594bd3"/></linearGradient>
+<linearGradient id="shine" x1=".15" x2=".75" y2="1"><stop stop-color="white" stop-opacity=".48"/><stop offset=".6" stop-color="#ccaaff" stop-opacity="0"/></linearGradient>
+<filter id="blur" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<path id="star" d="M0 -20Q3 -3 17 0Q3 3 0 20Q-3 3 -17 0Q-3 -3 0 -20"/>
+</defs>
+<ellipse cx="206" cy="277" rx="56" ry="7" fill="#1c095c" opacity=".37" filter="url(#blur)"/>
+<g fill="#ffe878" class="stars"><use href="#star" transform="translate(66 90) rotate(-10)"/><use href="#star" transform="translate(320 62) scale(.75)"/><use href="#star" transform="translate(295 240) scale(.64)"/></g>
+<g fill="white"><use href="#star" transform="translate(87 66) scale(.44)"/><use href="#star" transform="translate(345 84) scale(.38)"/><use href="#star" transform="translate(72 240) scale(.43)"/></g>
+<g class="floaty">
+<g transform="rotate(9 208 208)">
+<ellipse cx="275" cy="211" rx="17" ry="32" transform="rotate(-38 275 211)" fill="url(#shell)"/>
+<path d="M155 186 Q200 165 246 183 C271 200 246 260 210 264 C175 265 147 221 155 186" fill="url(#shell)"/>
+<ellipse cx="201" cy="190" rx="45" ry="18" fill="#5952a3" opacity=".85" filter="url(#blur)"/>
+<circle cx="202" cy="226" r="15" fill="#7871dd" stroke="#fff" stroke-width="2"/><use href="#star" fill="#ffed84" transform="translate(202 226) scale(.52)"/>
+</g>
+<g transform="rotate(-10 195 128)">
+<path d="M106 125C86 3 288 -13 290 124" fill="none" stroke="#49d2ff" stroke-width="15"/>
+<path d="M106 119C89 1 286 -11 290 121" fill="none" stroke="#d1ffff" stroke-width="6"/>
+<rect x="86" y="101" width="43" height="72" rx="21" fill="url(#band)"/>
+<path d="M100 121 C97 61 144 43 192 43 C247 42 285 62 288 119 C293 185 261 198 197 199 C136 199 98 187 100 121" fill="url(#shell)" stroke="#ffffff88" stroke-width="2"/>
+<path d="M110 126 C109 83 143 80 187 80 C230 80 257 86 258 129 Q261 179 186 179 Q111 179 110 126" fill="url(#glass)" stroke="#a3a2da" stroke-width="4"/>
+<path d="M119 126 Q116 88 162 88 L209 88 Q238 89 247 106 Q157 99 123 141Z" fill="url(#shine)"/>
+<g class="eyes" fill="#85fff4" filter="url(#glow)"><rect x="143" y="111" width="15" height="31" rx="8"/><rect x="207" y="111" width="15" height="31" rx="8"/></g>
+<path id="smile" d="M172 144 Q182 156 193 144" fill="none" stroke="#96fff8" stroke-linecap="round" stroke-width="5"/>
+<g fill="#a195ff" opacity=".82"><ellipse cx="139" cy="149" rx="9" ry="4"/><ellipse cx="230" cy="149" rx="9" ry="4"/></g>
+<rect x="265" y="101" width="40" height="76" rx="19" fill="#484171"/>
+<rect x="272" y="100" width="40" height="76" rx="19" fill="url(#band)" stroke="#75eaff" stroke-width="2"/>
+<ellipse cx="299" cy="139" rx="12" ry="26" fill="#378dff"/><ellipse cx="301" cy="136" rx="11" ry="24" fill="url(#band)"/>
+<path d="M284 167 Q278 194 229 187" stroke="#302652" stroke-width="6" fill="none"/><rect x="214" y="178" width="26" height="14" rx="7" fill="url(#glass)"/>
+</g>
+<g class="wave" stroke="#a59fe5" stroke-width="1.2" fill="url(#shell)">
+<rect x="97" y="185" width="33" height="47" rx="15" transform="rotate(-46 114 208)"/>
+<rect x="69" y="142" width="17" height="53" rx="9" transform="rotate(-28 78 167)"/>
+<rect x="92" y="139" width="17" height="57" rx="9" transform="rotate(6 101 165)"/>
+<rect x="69" y="177" width="48" height="41" rx="19"/>
+<rect x="67" y="179" width="17" height="24" rx="8" transform="rotate(-20 76 191)"/>
+<rect x="79" y="175" width="17" height="26" rx="8" transform="rotate(-13 87 188)"/>
+<rect x="93" y="176" width="18" height="32" rx="9" transform="rotate(60 102 192)"/>
+</g></g></svg>

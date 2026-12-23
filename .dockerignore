@@ -1,0 +1,14 @@
+*
+!api-requirements.txt
+!api/
+!api/*.py
+!src/
+!src/llm/
+!src/llm/*.py
+!dist/
+!dist/index.html
+**/__pycache__
+
+!public/
+!public/.keep
+!public/studio.json

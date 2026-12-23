@@ -1,0 +1,59 @@
+Practice inputs only • no API billing or Final Test
+pytest -q
+....................                                                     [100%]
+20 passed in 2.73s
+node test.js
+30 exhaustive comparisons passed
+PASS Ergonomic mechanical keyboard for college coders
+PASS Budget wireless earbuds for commuters and students
+PASS Affordable laptop for engineering students
+PASS Desk lighting & setup accessories for streamers
+PASS Mobile gaming controller for casual gamers
+PASS Cut budget to ₹6,00,000 and max 2 posts per creator 600000 12
+PASS No creators over 1M followers 993000 12
+PASS Max 2 posts per creator 997000 12
+PASS Max 25% of budget on any single creator 993000 12
+PASS Drop C01 993000 12
+PASS Make the plan much lower risk 996000 11
+996000 1268947.9679999999 C01×1 C05×3 C03×2 C06×3 C09×3 C08×2 C11×3 C12×3 C10×2 C14×3 C13×2
+C02 Audit hold · 14-day burst test trigger. Verify the history and rerun the audit before reconsidering.
+C04 Forcing inclusion costs 41,450 risk-adjusted views. Other slot counts change. Break-even lift across all slot scores ≈ 50.81%.
+C07 Forcing inclusion costs 1,093 risk-adjusted views. Other slot counts change. Break-even lift across all slot scores ≈ 3.32%.
+600000 768913.152 C05×2 C03×1 C06×2 C04×1 C08×2 C09×2 C07×1 C11×2 C12×2 C10×1 C13×1 C14×1
+C01 Above the 35% cap. One slot requires a budget of at least ₹8,57,143.
+C02 Audit hold · 14-day burst test trigger. Verify the history and rerun the audit before reconsidering.
+PASS seeded 2,000 draws, zero-fill case and exact minimum
+PASS eight assistant intent checks
+PASS 60 dense vs sparse solver checks including forced choices
+python run_all.py --mode test
+30 exhaustive comparisons passed
+PASS Ergonomic mechanical keyboard for college coders
+PASS Budget wireless earbuds for commuters and students
+PASS Affordable laptop for engineering students
+PASS Desk lighting & setup accessories for streamers
+PASS Mobile gaming controller for casual gamers
+PASS Cut budget to ₹6,00,000 and max 2 posts per creator 600000 12
+PASS No creators over 1M followers 993000 12
+PASS Max 2 posts per creator 997000 12
+PASS Max 25% of budget on any single creator 993000 12
+PASS Drop C01 993000 12
+PASS Make the plan much lower risk 996000 11
+996000 1268947.9679999999 C01×1 C05×3 C03×2 C06×3 C09×3 C08×2 C11×3 C12×3 C10×2 C14×3 C13×2
+C02 Audit hold · 14-day burst test trigger. Verify the history and rerun the audit before reconsidering.
+C04 Forcing inclusion costs 41,450 risk-adjusted views. Other slot counts change. Break-even lift across all slot scores ≈ 50.81%.
+C07 Forcing inclusion costs 1,093 risk-adjusted views. Other slot counts change. Break-even lift across all slot scores ≈ 3.32%.
+600000 768913.152 C05×2 C03×1 C06×2 C04×1 C08×2 C09×2 C07×1 C11×2 C12×2 C10×1 C13×1 C14×1
+C01 Above the 35% cap. One slot requires a budget of at least ₹8,57,143.
+C02 Audit hold · 14-day burst test trigger. Verify the history and rerun the audit before reconsidering.
+PASS seeded 2,000 draws, zero-fill case and exact minimum
+PASS eight assistant intent checks
+PASS 60 dense vs sparse solver checks including forced choices
+PASS maturity boundary, subscriber invariance, separate feature sets, cold features, future exclusion, final refusal, unseen exclusion, five practice dates and JSON
+PASS 20 stress draws on repeated test vectors. No accuracy inference.
+PASS local model adapter with mock responses and absent model
+....................                                                     [100%]
+20 passed in 3.00s
+node benchmark.js
+14 arithmetic inputs • 30 runs • median ms 1.50 p95 ms 2.87 AI spend INR 0
+420 arithmetic inputs • 30 runs • median ms 28.79 p95 ms 32.97 AI spend INR 0
+420 synthetic profiles • 100 in-memory TF-IDF calls • median ms 0.333 p95 ms 0.439

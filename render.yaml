@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: kaelix-studio
+    runtime: docker
+    healthCheckPath: /api/health
+    envVars:
+      - key: KAELIX_PUBLIC
+        value: "1"
+      - key: RPM
+        value: "20"
+      - key: DAILY_USD_CAP
+        value: "1"
