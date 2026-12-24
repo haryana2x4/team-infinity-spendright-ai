@@ -1,0 +1,13 @@
+Pool,Date,Method,Likes,Spend INR,INR per 1k
+Original,5-date total,Full,104287,5000000,47944.61438146653
+Original,5-date total,Most-Followed,36255,4986000,137525.85850227554
+Original,5-date total,Planner baseline,102435,4999000,48801.67911358422
+Original,5-date total,−Trend,102646,5000000,48711.104183309624
+Original,5-date total,−Intel,102229,5000000,48909.80054583337
+Original,5-date total,−Auditor,102606,5000000,48730.093756700386
+20%-poisoned,5-date total,Full,76843,4996000,65015.681324258556
+20%-poisoned,5-date total,Most-Followed,23074,4986000,216087.37106700183
+20%-poisoned,5-date total,Planner baseline,70320,4998000,71075.08532423209
+20%-poisoned,5-date total,−Trend,75240,4997000,66414.14141414141
+20%-poisoned,5-date total,−Intel,75071,4997000,66563.65307508892
+20%-poisoned,5-date total,−Auditor,72299,4999000,69143.41830454087

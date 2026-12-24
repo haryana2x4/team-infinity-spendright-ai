@@ -1,69 +1,116 @@
-# SpendRight AI • Kaelix Holo
+# SpendRight AI · Kaelix Studio (Team Infinity)
 
-## Start on Windows
+**Event:** Udgam '27 EnCode (E-Cell IIT Guwahati × Live2.ai — *Spend It Right*)  
+**Team Infinity:** Tejaswa Daharwal, Aryan Ramdinesh Kurmi, Khushbu Thakre, Pratham Yadav  
+**Live Prototype:** https://haryana2x4.github.io/team-infinity-spendright-ai/  
+**ML Freeze Commit:** `8b7bf3c9c69838679bb601dd8f7f0383cd100fd5` *(zero ML/pipeline/split code changes after freeze; post-freeze commits cover README, UI `"weighted likes"` label cleanup, Bluesky `--hydrate` helper, and committed saved evaluation evidence)*
 
-1. Extract the ZIP. Double-click dist/index.html to open Campaign studio. Choose Holo Desk for the projection. No server, microphone or camera is required.
-2. Drag the character, use Size or Recenter, and try “What if 6L?”. Apply preview changes the draft. “Budget 6 lakh karo” changes it directly. “Undo” restores it. Ask “Compare C01 and C05”, “Who gives best value?”, “Kitna budget bacha?”, “Campaign idea” or “Risk kam karo”.
-3. Press Dashboard or Escape to return to the studio. Change themes, name, motion and density with the palette. Press Holo Desk to return. The Dashboard button is also available on phones.
-4. Camera is optional. It places a movable digital overlay on the camera view. It does not detect surfaces or project light outside the screen. Position a webcam toward a desk, then drag the base onto it. Frames stay in the video element. Leaving Desk mode or hiding the page stops the camera. Use a trusted local server if a browser blocks file permissions.
-5. The speaker toggles spoken replies. The microphone requests one transcript, which you can edit before sending. Browser speech recognition may use a vendor service. Hardware, voice and language support vary. No audio recording is stored by this app.
+> **Past posts suggest what may work; they do not prove what will.**
 
-The default C01–C14 pool is a solver exercise. Do not present any of its figures as creator or competition results. The app stores appearance preferences locally. Chat and approval state live in memory. Export produces a JSON download and never spends funds.
+---
 
-## Assistant options
+## 1. Quick Start (Run Tests & Studio Locally)
 
-- The included text router was trained on 130 authored examples across nine intents using TF-IDF and logistic regression. It classifies narrow English and Hinglish requests. The solver handles arithmetic. This small classifier cannot answer arbitrary questions. Run python scripts/train_assistant.py and python build.py to retrain after changing examples.
-- For a small local text generator use Python 3.12 and double-click Start_Local_AI.cmd. It installs dependencies and downloads HuggingFaceTB/SmolLM2-360M-Instruct on first use. Allow several GB of free disk space. A server opens at http://127.0.0.1:8765. Choose AI settings, Choose model and confirm. The model uses CPU and works best for short English prompts. It can produce poor advice. Local inference uses the current question and brief. It cannot approve, access the camera, change a draft or browse the web.
-- If you already use Ollama, Start_Kaelix.cmd retains the older optional local service using qwen2.5:3b. Install that model first or set SPENDRIGHT_MODEL to an installed local tag. Use only one server at a time.
-- For structured manager turns, use Start_Studio.cmd. Set LLM_PROVIDER=gemini with GEMINI_API_KEY or LLM_PROVIDER=openai with OPENAI_API_KEY privately in .env in this folder. No key belongs in the browser, Git or chat. Cloud chat sends the current question, recent chat, brief, plan summary and selected conflict evidence when enabled. Only enable it with authorized information. It can incur charges. Choose model in AI settings. Stop any server with Ctrl+C.
-- The server uses GPT-4o-mini by default. OPENAI_MODEL can select another compatible model. Usage counters come from responses. For estimated cost set INPUT_USD_M, OUTPUT_USD_M, CACHED_USD_M (per million tokens) and USD_INR in .env at applicable rates. Built-in estimates assume $0.15/$0.60 per million input/output tokens for gpt-4o-mini and $0.30/$2.50 for gemini-2.5-flash, at ₹86 per USD. Check rates before billing use. Custom models require explicit rates. Solver latency excludes rendering and the network. No provider billing is inferred from a free local test.
+Python 3.12 and Node.js 20+ are recommended.
 
-## Rebuild and test
+```bash
+python -m pip install -r requirements.txt
+python run_all.py --mode test
+node benchmark.js
+```
 
-Python 3.12, Git and Node.js 22+ are recommended. From the project folder run
+- **Offline / Browser Studio:** Open `dist/index.html` directly (or double-click `Start_Studio.cmd` on Windows to launch the FastAPI backend at `http://127.0.0.1:8765`).
+- The built-in `C01–C14` fixture pool in standalone `dist/index.html` is a solver exercise; import a derived `studio.json` snapshot or open the live GitHub Pages prototype to explore the frozen 430-creator Bluesky snapshot.
 
-    python -m pip install -r requirements.txt
-    python run_all.py --mode test
-    python -m pytest -q tests
-    node benchmark.js
+---
 
-Tests use arithmetic fixtures only. See test-log.txt. Edit studio.html, style.css, hologram.js, hologram.css or assets/kaelix.svg then run python build.py. The output is a self-contained file. The original briefing PDF and silent video cover the earlier solver demo. The new chat, voice and camera UI are demonstrated directly in the app.
+## 2. Dataset & Rules Compliance (Bluesky AT Protocol · Single Metric: `likes`)
 
-## Authorized research workflow
+Per the official *Spend It Right* problem statement (Page 6 & Page 12):
+- Teams may use **any publicly available data** following the platform's rules (minimum **300 creators**, **40+ posts each**, **12+ months**, **3+ follower bands**).
+- Teams choose **one result measure** (such as views **or likes**) and use it throughout.
 
-Install python -m pip install -r requirements-ml.txt. The full pipeline downloads BAAI/bge-small-en-v1.5. Never use personal or restricted records without permission. The YouTube API policies restrict derived analytics. A short retention period alone is insufficient. Review https://developers.google.com/youtube/terms/developer-policies including III.E and III.L and obtain all necessary rights before using API data. Do not publish stored identifiers, captions, raw responses, or caches without separate authorization. The project does not automate retention. Track the applicable deadlines and delete or refresh local files accordingly.
+We collected public creator data via the official unauthenticated **Bluesky AT Protocol Public AppView API** (`https://public.api.bsky.app`: `searchActors`, `getProfiles`, `getAuthorFeed`, `getPosts`) with zero scraping:
+- **Collection Date (UTC):** `2026-12-23` (`T_end = 2026-11-23 UTC`, excluding a 30-day maturity tail)
+- **Qualifying Cohort (pre-final only):** **430 public creators**, **102,351 development posts** + **9,335 sealed final-test posts** (`111,686` total)
+- **All 5 Rate-Card Follower Bands Populated:** `[317, 73, 31, 5, 4]` (`<10k`, `10k–50k`, `50k–250k`, `250k–1M`, `1M+`)
+- **Unseen Creator Holdout (10%, `RANDOM_SEED=42`):** **43 unseen creators** strictly excluded from training, tuning, CQR calibration, and topic fitting
+- **Single Result Measure:** Public post **`likes`** (`likeCount`, stored in the pipeline's single numeric result column) used identically across every model, baseline, and backtest
+- **Data Privacy & Re-hydration:** Raw post captions and per-post private CSVs remain local in `private/` (gitignored). Public creator DIDs (`data/bluesky_dids.csv`), locked post AT-URIs (`data/bluesky_post_uris.csv`), the collector/re-hydration script (`scripts/collect_bluesky_data.py`), the Day-3 split lock (`config/locked_split.yaml`), the 200-post LLM baseline file (`artifacts/llm_baseline_200.json`), and all saved final evaluation tables and charts (`artifacts/final_results/`) are included in this repository.
 
-1. Use licensed records, or populate data/channel_ids.csv from a verified list. The template data/channel_ids.example.csv has headers. The generated CSV is ignored by Git. niche is gaming, tech or adjacent. language is English or Hinglish. Validate 550–650 unique public IDs and the declared mix with python scripts/hydrate_youtube_data.py. This checks syntax and proportions only. The master list does not exist in this package. Do not commit a populated seed CSV without rights.
-2. For specifically authorized API collection only, configure YOUTUBE_API_KEY and DERIVED_ANALYTICS_AUTHORIZED=yes in .env. Run python scripts/discover_channels.py --collect-authorized for 30 video searches followed by batched channel checks. It targets 600 unique channels, with 550 minimum. Check language and niche manually because they are query hints. Then run python scripts/hydrate_youtube_data.py --collect-authorized --videos 150 --remaining 4500. It uses official list endpoints and counts requests. It does not verify the project's actual remaining quota. Years of coverage and qualifying channels cannot be guaranteed. Add --resume with the same UTC date, channel order and video depth after an interruption. Supply actual remaining quota. Successful responses are reused privately. Both commands accept --min-channels 350 for development. This does not lower the competition gate.
-3. Alternatively prepare private/development.csv and private/sealed.csv from permitted sources with the following columns. Use a stable channel ID, unique video ID, ISO timestamp with timezone, positive counts, and one subscriber snapshot per creator. CSV-quote titles and tags. Final LLM prompts need channel_title to remove names.
+---
 
-    video_id,channel_id,published_at_utc,title,duration_sec,views,subscriber_count,tags,channel_title
+## 3. Reproducing Our Bluesky Results
 
-Put the collection date as YYYY-MM-DD in private/collection.txt. Use UTC. End is collection midnight minus 30 days. Final evaluation is the 56 days before end, excluding end. Development contains only earlier posts. The sealed CSV must remain isolated from development. The scripts use local files and procedural guards, not encrypted isolation.
+Install ML dependencies first:
 
-4. python scripts/generate_day3_note.py validates at least 400 qualifying creators across five bands. Writes a private Day 3 note and a JSON-compatible YAML split lock once. Preserve these separately. python run_all.py --mode develop uses that lock. For smaller development-only sources pass --collected YYYY-MM-DD without a competition lock. Inspect artifacts/development/report.md and private/studio.json. Import the latter in Dashboard. To auto-load it only on the local FastAPI server set SERVE_PRIVATE=1. The static version never bundles raw inputs.
-5. Official rules, permission to start, data rights, AI disclosure requirements, exact submission dates and final eligibility must be confirmed with organizers. Before freezing, review data completeness and redaction. Check sufficient eligible records for both 100-post groups, Python packages, model availability, quota, permissions, estimated baseline cost, and all proposed evaluation conventions. Create a clean Git checkout, commit the frozen code and submit its ID as required. The downloaded source ZIP has no .git metadata.
-6. Only after the freeze and explicit budget authorization, set SUBMITTED_COMMIT to the exact submitted Git commit, APPROVED_LLM_BASELINE=yes and the selected provider key privately. python run_all.py --mode final-test reserves a one-time local receipt before loading final data. This command sends 200 prompts to the API. Redaction removes declared names, URLs, handles and common subscriber phrases but cannot guarantee full anonymity. Do not run without permission to send residual text. An interrupted run leaves the receipt in place. Preserve it and consult organizers before any retry. Never tune on test results.
-7. python run_all.py --mode reproduce recomputes from identical locked records, code and stored LLM answers without fresh baseline calls. Keep private/ and artifacts/ private. Charts and CSV/Markdown tables land in artifacts/final_results or artifacts/reproduction. scripts/export_report_tables.py also accepts a saved metrics.json path.
+```bash
+python -m pip install -r requirements.txt -r requirements-ml.txt
+```
 
-## Method and limitations
+### A. Inspect Committed Saved Evaluation Evidence (Immediate, No Download Needed)
+All outputs from our frozen final evaluation are committed under:
+- `config/locked_split.yaml` — locked Day-3 split dates, `RANDOM_SEED=42`, 5-band counts, 43 unseen creator IDs, and SHA-256 hash of `private/development.csv`
+- `artifacts/day3_data_note.md` — Day-3 Data Note
+- `artifacts/llm_baseline_200.json` — exact model name (`Qwen/Qwen2.5-0.5B-Instruct`), prompt, and all 200 redacted prompt/answer records (100 seen + 100 unseen)
+- `artifacts/final_results/metrics.json`, `report.md`, `intel.csv`, `llm.csv`, `topics.csv`, `audit.csv`, `dates.csv`, `plans.csv`, `poison.csv`, `totals.csv`, `latency.csv`, and PNG charts
 
-- The qualification filter uses only pre-final records. Seven-day maturity applies to history and modeling. Activity and topic publication counts include the plan date. Snapshot totals can include later engagement. Subscriber counts enter only the price card, mega limit and Most-Followed ordering. Unseen creators are excluded from fitting, tuning and calibration.
-- Separate post and history-only planning regressors predict log ratios to the last ten eligible views. Training ends 63 days before each evaluation origin. The first 21 days of the prior eight weeks tune the LightGBM, CatBoost and Ridge blend. The next seven are purged. The following 21 calibrate quantile residuals. The last seven are purged. Duan smearing uses clipped training residuals. Planning training uses publication dates as proxy origins. The 3-post diagnostic uses a three-post median.
-- Frozen BGE vectors feed training-only SVD and MiniBatchKMeans. Trend Scout combines curated terms with 35 clusters. Weekly Ridge and shallow LightGBM estimate growth. At each origin t, count (t−28d,t] and compare with (t,t+28d], adding five to each count. Only view lift lags seven days. Trend is a downstream multiplier. The pretrained brief feature and semantic gate refer to the headset brief. Private offline edits use title matching with fixed forecasts. Hosted custom briefs use TF-IDF cosine similarity and title overlap with the same frozen forecasts. The safety gate is a keyword-rate heuristic, not a comprehensive toxicity model.
-- The auditor uses only views, dates and titles. The anomaly weight is not a calibrated probability or a fraud determination. Stress trials compare three kinds of artificial changes against the two-post jump detector. Insufficient samples can leave tests unavailable. The poisoned comparison freezes eligibility. Forward views count the first purchased posts after each plan date over 28 days. Overlapping evaluation windows are descriptive. The comparison cannot establish causality.
-- Dynamic programming keeps the best score per spent ₹1,000, mega count and creator count capped at four. It considers each creator at most once. Forced quantities measure lost risk-adjusted score. The break-even lift assumes all slot scores scale together. Portfolio bounds use 2,000 independent, clipped scenario draws and are not measured coverage.
-- Numerical answers come from templates. FastAPI checks numeric values against supplied plan totals and evidence with 1% tolerance, then retries once on unsupported figures. This checks values only. Context and the client-supplied totals still require review. This is not a complete multilingual fact checker. Conflict selection returns a reference to computed evidence. All model-proposed edits need preview approval. Direct supported commands change only the draft.
+Verify zero ML code changes since the ML freeze commit (`8b7bf3c9`):
+```bash
+git diff 8b7bf3c9c69838679bb601dd8f7f0383cd100fd5..HEAD -- pipeline.py trend.py stress.py semantic.py src/
+```
 
-## Deployment and credits
+### B. Exact One-Command Bit-Identical Reproduction (With Original `2026-12-23 UTC` Snapshot)
+When `private/development.csv`, `private/sealed.csv`, `private/collection.txt`, `private/source_meta.json`, and `private/final_started.json` from the original `2026-12-23 UTC` snapshot are present locally:
 
-The ZIP is local. For an approved release use the FastAPI Dockerfile and render.yaml together. The portable HTML opens with labelled practice data when run as a local file. Public hosting waits for an approved dataset.
+```bash
+python run_all.py --mode reproduce
+```
 
-1. After an authorized pipeline run and permission for derived publication, run python -m scripts.export_studio --approved from the project root. Inspect public/studio.json. It contains pseudonyms, band floors, estimates, derived indicators and a matching index. Hashed terms can be guessed. Keep the index on the server. It is ignored by Git. Build the image locally with the file present or supply it via a private build step. Never serve the project root as static content.
-2. GET /api/health exposes ready, snapshot_ready and ai_configured. GET /api/studio sends the display subset. POST /api/brief-scores takes brief and avoid strings. The original brief uses frozen eligibility. Edited briefs use the last 15 eligible titles, a 0.18 cosine threshold or 25% overlap, and safety exclusions. TF-IDF needs vocabulary overlap and can miss synonyms. Review every brief before use.
-3. Set PUBLIC_ORIGIN to the exact HTTPS origin. There is no judge password. The default assistant limit is RPM=20 per client, two concurrent calls and DAILY_USD_CAP=1 estimated USD per UTC day. Configure FORWARDED_ALLOW_IPS with trusted reverse proxy addresses only. Without this, proxied users may share a limit. Use a single instance with USAGE_DB pointing to persistent writable SQLite storage. Temporary storage resets on redeployment. Also set provider spending limits. Failed calls can retain a reservation.
-4. For local measurement set LOG_PLAN_USAGE=1 and start with a clean private/plan_usage.jsonl for each benchmark session. The server records only usage scalars for cloud plan proposals. The exporter includes those observations when present. Leave logging off unless storage is writable. No actual cloud cost or campaign performance has been measured here.
+This runs the full test suite, verifies the locked split & sealed file SHA-256 digests, recomputes all three agents + 5-date spending plans + ablations from scratch using the saved 200-post LLM answers (`artifacts/llm_baseline_200.json`, zero fresh LLM calls), and writes identical outputs to `artifacts/reproduction/`.
 
-Created with OpenAI ChatGPT/Codex from the supplied briefs. Libraries and versions are in the requirements files. Models include BGE-small-en-v1.5, Ridge, LightGBM, CatBoost, TF-IDF/logistic regression and optional SmolLM2, Ollama, Gemini or OpenAI. No model weights other than the authored routing classifier are bundled. DM Sans is included under assets/OFL.txt. The previous media used ReportLab, DejaVu Sans, Poppler and FFmpeg. Verify data, model licenses and organizer disclosure rules before sharing.
+### C. Re-Hydrating the Locked Bluesky Cohort from Public IDs (No API Key Needed)
+Judges without the original `private/*.csv` snapshot can re-hydrate the exact 430 creator profiles and 111,686 locked post AT-URIs directly from Bluesky's public API:
 
-Past posts suggest what may work; they do not prove what will.
+```bash
+python scripts/collect_bluesky_data.py --hydrate --collection-date 2026-12-23
+```
+
+Because Bluesky's public AppView returns current live `likeCount` values rather than historical `2026-12-23 UTC` snapshots, freshly hydrated CSVs will differ slightly in SHA-256 from the `2026-12-23 UTC` lock; you can still run `python run_all.py --mode develop --collected 2026-12-23` (or regenerate a fresh local split) to test the full end-to-end training & planning pipeline on live Bluesky posts.
+
+---
+
+## 4. Frozen Final Evaluation Summary (Budget Gaming Headset · Single Metric: `likes`)
+
+| Component | Metric | SpendRight AI | Baselines |
+| :--- | :--- | :---: | :---: |
+| **Influencer Intel (Seen, N=8,542)** | Log-ratio MAE (95% CI vs. Usual) | **0.5140** | Usual `0.5478` (`+0.0252` to `+0.0442`) |
+| **Influencer Intel (Unseen, N=772)** | Log-ratio MAE (95% CI vs. Usual) | **0.4615** | Usual `0.5015` (`+0.0174` to `+0.0699`) |
+| **Influencer Intel (Unseen 3-Post)** | Diagnostic MAE / 80% CQR Cov. | `0.5469` / `77.3%` | Usual `0.5542` (CI `−0.0128` to `+0.0268`) |
+| **200-Post Prompted LLM Baseline** | Seen / Unseen MAE (`Qwen2.5-0.5B`) | **0.5136 / 0.3866** | LLM `1.0070` / `0.8821` (both CIs `> 0`) |
+| **80% Split CQR Intervals** | Seen / Combined Coverage & Width | **81.4% / 81.9%**, width **1.685** | Train baseline width `1.769` |
+| **Trend Scout (5 Frozen Dates)** | Top-10 Hits in Top-20% (62 topics) | **5.00 / 10** | Momentum `1.40`, Random `2.00` |
+| **Campaign Auditor (20 Draws)** | Mean Altered Caught / 10 | **6.10 / 10** (`1.15` Burst, `1.65` Gap, `3.30` Swap) | 2-Post Jump `2.65 / 10` |
+| **Spending Plan (5-Date Original)** | Realized `likes` (₹50L total) | **104,287** | Most-Followed `36,255` (`2.88×`), Planner `102,435` |
+| **Spending Plan (20%-Poisoned)** | Realized `likes` (altered = 0) | **76,843** | Most-Followed `23,074`, Planner `70,320`, `−Auditor` `72,299` |
+
+---
+
+## 5. Architecture, Assistant Options & Limitations
+
+- **Influencer Intel:** LightGBM (L1) + CatBoost (MAE) + Ridge blend + Split CQR (10/90), with strict 7-day causal history maturity, 7-day temporal purge gaps, `all-MiniLM-L6-v2` (INT8 CPU) SVD(24) + hit/flop cosine similarity, and zero `subscriber_count` or creator-ID features. Separate Mode 1 (post-level) and Mode 2 (history-only planning) models prevent caption leakage on plan dates.
+- **Trend Scout:** 85 frozen topics (50 curated + 35 training-only `MiniBatchKMeans` clusters; 62 active with ≥10 posts in the prior 8 weeks) forecasted via Ridge + shallow LightGBM on exact `(t−28d, t] + 5` counts.
+- **Campaign Auditor:** Unsupervised anomaly detector combining O(N) 14-day boxcar burst t-stat, continuous span gap ratio, and self-calibrated `all-MiniLM-L6-v2` last-5 semantic drift (uses only `likes`, timestamps, and captions).
+- **Risk-Aware Exact Planner:** Dynamic programming knapsack (`₹1,000` step) enforcing all 5 hard constraints (`<= ₹10L`, `>= 4` creators, `<= 2` mega creators `>= 1M`, `<= 3` posts/creator, `<= 35%` individual cap), with 28-day cadence fill `E[min(k, N)]`, counterfactual flip thresholds, Conflict Arbitration Ledger, and 2,000-draw Monte Carlo scenario intervals.
+- **Manager Assistant (`Start_Studio.cmd` / `Start_Local_AI.cmd` / `Start_Kaelix.cmd`):** Local deterministic intent router + exact solver ($0/turn, ~29.5 ms median solver), with optional local `Qwen/Qwen2.5-0.5B-Instruct`, Ollama, Gemini 2.5 Flash, or GPT-4o-mini adapters guarded by `src/llm/provenance_guard.py` (1% numeric grounding check).
+- **Honest Limitations:** Public `likes` do not measure unique audience reach or sales; single-snapshot counts may include engagement accrued after the window; weekly 28-day backtest windows overlap and are descriptive rather than causal; 3-post cold-start CI spans zero (`−0.0128` to `+0.0268`); unseen CQR coverage (`87.6%`) is slightly conservative; and hosted surprise-brief matching uses lexical TF-IDF plus keyword safety heuristics that require human review.
+
+---
+
+## 6. Credits & Disclosures
+
+Built with Python 3.12, LightGBM, CatBoost, scikit-learn, SciPy, NumPy, pandas, PyTorch, `sentence-transformers/all-MiniLM-L6-v2`, `Qwen/Qwen2.5-0.5B-Instruct`, FastAPI, Uvicorn, Node.js, Three.js, matplotlib, ReportLab, Playwright, FFmpeg, and DM Sans (`assets/OFL.txt`). Developed and audited with AI coding tools (OpenAI ChatGPT/Codex and Google Antigravity) alongside automated leakage, solver, and reproduction test suites.
+
+*Legacy YouTube scripts (`scripts/discover_channels.py`, `scripts/hydrate_youtube_data.py`) remain in the repository from the starter template only and were NOT used for our Bluesky dataset or evaluation.*
+
+**Past posts suggest what may work; they do not prove what will.**

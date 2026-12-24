@@ -1,0 +1,3 @@
+Operation,N,Median ms,P95 ms,Mean USD,Mean INR
+Full solver,5,29.475999999999996,30.82402,0.0,0.0
+LLM plan turn,5,5581.58,12436.598,0.0,0.0

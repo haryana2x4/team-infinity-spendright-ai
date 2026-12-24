@@ -1,0 +1,1826 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "system": "You predict social media post performance. Return ONLY valid JSON: {\"predicted_views\": <integer>, \"predicted_log_ratio\": <float>}. No extra text.",
+  "records": [
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-14\nPost title/caption: Despite historical narratives, DNA from 45 individuals in the early urban colonial cemetery of Notre-Dame in Montreal does not show any admixture between early French-Canadian founder populations and Indigenous or African-descended populations. In PNAS: [redacted]\nTheir latest 10 earlier post like counts (oldest to newest): [3, 2, 4, 2, 2, 1, 1, 2, 2, 2]\nMedian of these 10 earlier posts (usual result): 2.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-27\nPost title/caption: EXCLUSIVE: Sources tell me that Bonfire Studios has faced internal turmoil during the development of Arkheron, with concerns surrounding AI reliance, leadership decisions, spending, and delays. Full story via [redacted] insider-gaming.com/bonfire-stud...\nTheir latest 10 earlier post like counts (oldest to newest): [1, 3, 0, 8, 0, 244, 1, 1, 3, 4]\nMedian of these 10 earlier posts (usual result): 2.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 15, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 15,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-21\nPost title/caption: Concept art for Pool of Madness. No gen AI was used. Sometimes ink gets spilled and you have to start again. A cat may or may not have been involved. #art #artsky #conceptart #gamedev #indiegame\nTheir latest 10 earlier post like counts (oldest to newest): [14, 28, 15, 15, 31, 6, 3, 17, 20, 13]\nMedian of these 10 earlier posts (usual result): 15.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 15, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 15,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-20\nPost title/caption: Hey everybody, I am very happy to announce that Hungry Horrors is coming to [redacted] on 25 November. You can wishlist it now to get notified when it drops www.gog.com/en/game/hung... #indiegames\nTheir latest 10 earlier post like counts (oldest to newest): [83, 13, 26, 17, 10, 9, 2, 10, 28, 20]\nMedian of these 10 earlier posts (usual result): 15.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 40, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 40,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-13\nPost title/caption: Following recently job cuts, Microsoft's new head of IT services is on the case and hopes to have it all cushty by the weekend.\nTheir latest 10 earlier post like counts (oldest to newest): [17, 26, 69, 9, 83, 22, 23, 18, 150, 135]\nMedian of these 10 earlier posts (usual result): 24.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 135, \"predicted_log_ratio\": 0.0}",
+      "parsed": {
+        "predicted_views": 135,
+        "predicted_log_ratio": 0.0
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-10\nPost title/caption: Fall is a perfect time to tend your garden and get ready for new growth, nice work [redacted]\nTheir latest 10 earlier post like counts (oldest to newest): [107, 43, 17, 101, 69, 110, 42, 224, 59, 55]\nMedian of these 10 earlier posts (usual result): 64.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 118, \"predicted_log_ratio\": -0.000000}",
+      "parsed": {
+        "predicted_views": 118,
+        "predicted_log_ratio": -0.0
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-30\nPost title/caption: Print ad | MediEvil 2 (PlayStation, 2000)\nTheir latest 10 earlier post like counts (oldest to newest): [117, 46, 34, 26, 18, 21, 46, 33, 30, 32]\nMedian of these 10 earlier posts (usual result): 32.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 117, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 117,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-10\nPost title/caption: Current Wip snippets :).\nTheir latest 10 earlier post like counts (oldest to newest): [55, 49, 201, 97, 21, 18, 49, 39, 74, 33]\nMedian of these 10 earlier posts (usual result): 49.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-25\nPost title/caption: Tucked into Thai Town in East Hollywood, Obet & Dels Coffee is a neighborhood gathering place rooted in family, cultural heritage, and the connections that make a community feel like home: nhm.org/stories/love...\nTheir latest 10 earlier post like counts (oldest to newest): [8, 21, 17, 31, 2, 15, 8, 3, 18, 10]\nMedian of these 10 earlier posts (usual result): 12.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 49, \"predicted_log_ratio\": -0.000000}",
+      "parsed": {
+        "predicted_views": 49,
+        "predicted_log_ratio": -0.0
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-11\nPost title/caption: Well, all of these are from the formative furnace of the 15-19 year old me, naturally, except the Adam and the Ants which was the first time I realised that music could make you feel a bit funny\u2026\nTheir latest 10 earlier post like counts (oldest to newest): [5, 5, 5, 5, 4, 0, 4, 8, 6, 3]\nMedian of these 10 earlier posts (usual result): 5.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.7}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.7
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-06\nPost title/caption: After cartoon South Park became a phenom in the late '90s, quite a few console & PC games followed - 2000's racer South Park Rally being the last until 2014's Stick Of Truth. Remember it fondly?\nTheir latest 10 earlier post like counts (oldest to newest): [665, 235, 83, 281, 154, 67, 92, 147, 77, 147]\nMedian of these 10 earlier posts (usual result): 147.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 147, \"predicted_log_ratio\": 0.99}",
+      "parsed": {
+        "predicted_views": 147,
+        "predicted_log_ratio": 0.99
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-08\nPost title/caption: Silver Pines has been released! Stunning 2D indie survival horror game set in a Twin Peaks-esque small town America! On Steam & Consoles: store.steampowered.com/app/2333000/... 3hr Gameplay Video: www.youtube.com/watch?v=35wX... by indie dev Wych Elm & published by [redacted]\nTheir latest 10 earlier post like counts (oldest to newest): [71, 55, 640, 100, 39, 158, 61, 93, 106, 191]\nMedian of these 10 earlier posts (usual result): 96.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 191, \"predicted_log_ratio\": 0.0}",
+      "parsed": {
+        "predicted_views": 191,
+        "predicted_log_ratio": 0.0
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-08\nPost title/caption: Vous cherchez la solution de la version N64/3DS d'Ocarina of Time sur notre site ? Pas de panique, elle n'a pas disparu avec l'arriv\u00e9e du remake, vous pouvez la retrouver ici : www.[redacted].com/5-Ocarina_of... #Zelda #OcarinaOfTime\nTheir latest 10 earlier post like counts (oldest to newest): [2, 6, 1, 3, 2, 2, 4, 2, 1, 3]\nMedian of these 10 earlier posts (usual result): 2.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 7, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 7,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-19\nPost title/caption: Pok\u00e9mon Chaos Origins' second demo is out NOW! \ud83e\udda0 Features: - Open world - Fakemon Starters - \"Viralization\" + new Virus-type - Dungeons offering a rogue-like experience - \"Wandering Spirits\" - Following Pok\u00e9mon - QoL - More \u23ec Check it out \u23ec eeveeexpo.com/threads/8612/\nTheir latest 10 earlier post like counts (oldest to newest): [18, 10, 6, 21, 12, 6, 10, 8, 12, 11]\nMedian of these 10 earlier posts (usual result): 10.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 34, \"predicted_log_ratio\": 0.7}",
+      "parsed": {
+        "predicted_views": 34,
+        "predicted_log_ratio": 0.7
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-21\nPost title/caption: NEW YOUTUBE VIDEO Bruh SNK is cooking with Laocorn!! This character is so cool and he got the movement!! Check it out: youtu.be/kwy5KV49-XM LIKE | SHARE | SUBSCRIBE | FATAL FURY\nTheir latest 10 earlier post like counts (oldest to newest): [6, 8, 11, 8, 8, 8, 6, 44, 5, 3]\nMedian of these 10 earlier posts (usual result): 8.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 7, \"predicted_log_ratio\": -0.0}",
+      "parsed": {
+        "predicted_views": 7,
+        "predicted_log_ratio": -0.0
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-18\nPost title/caption: Was on the Anna & Raven Show to talk about GTA 6's launch. Tomorrow, you can find me on Scripps News Here's today's segment:\nTheir latest 10 earlier post like counts (oldest to newest): [1, 3, 0, 2, 1, 0, 1, 0, 2, 4]\nMedian of these 10 earlier posts (usual result): 1.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 5, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 5,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-12\nPost title/caption: What's your favourite PS3 exclusive and why? Some answers will appear in the magazine.\nTheir latest 10 earlier post like counts (oldest to newest): [7, 5, 68, 3, 11, 15, 8, 10, 4, 7]\nMedian of these 10 earlier posts (usual result): 7.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 19, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 19,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-22\nPost title/caption: \ud83c\udfa8 laPoblet is streaming Sloppy Forgeries on Twitch right now! Go say hi \ud83d\udc4b #SloppyForgeries #indiegames #Twitch\nTheir latest 10 earlier post like counts (oldest to newest): [13, 7, 8, 8, 7, 8, 7, 10, 8, 10]\nMedian of these 10 earlier posts (usual result): 8.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.95}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.95
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-23\nPost title/caption: is it too much to ask people to have more situational awareness or\nTheir latest 10 earlier post like counts (oldest to newest): [4, 2, 1, 3, 2, 2, 4, 3, 4, 4]\nMedian of these 10 earlier posts (usual result): 3.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 8, \"predicted_log_ratio\": 0.95}",
+      "parsed": {
+        "predicted_views": 8,
+        "predicted_log_ratio": 0.95
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-20\nPost title/caption: Why do #opensource credentials matter? Join LPI\u2019s free webinar in German on Nov. 26, 2pm CET, to see how colleges & universities can help students prepare for future careers through vendor-neutral #Linux & #FOSS certifications. Register now: lpi.org/w4ss #LPI #learnlinux\nTheir latest 10 earlier post like counts (oldest to newest): [1, 1, 2, 1, 2, 2, 4, 2, 4, 4]\nMedian of these 10 earlier posts (usual result): 2.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 5, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 5,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-13\nPost title/caption: Ideologically, Woodrow Wilson is the father of liberal internationalism. Practically, his failure as a president contributed to America reverting to isolationism for two decades after he left office. Read more: cliosboardgames.wordpress.com/2026/11/01/w...\nTheir latest 10 earlier post like counts (oldest to newest): [20, 2, 8, 2, 3, 8, 1, 7, 11, 10]\nMedian of these 10 earlier posts (usual result): 7.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 14, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 14,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-02\nPost title/caption: How I calibrate viking inset weights #vikings #archaeology #livinghistory #experimentalarchaeology\nTheir latest 10 earlier post like counts (oldest to newest): [4, 9, 7, 6, 10, 3, 7, 7, 5, 10]\nMedian of these 10 earlier posts (usual result): 7.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.8}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.8
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-16\nPost title/caption: We are here to stand with Pueblo and Tribal leaders from across NM and the U.S. to oppose the bad parts of the Bipartisan American Affordability and Jobs Act (BAAJA). Call your Members of Congress and tell them to vote NO! \u2b07\ufe0f\nTheir latest 10 earlier post like counts (oldest to newest): [3091, 1687, 1244, 1267, 1526, 685, 698, 3479, 1162, 1434]\nMedian of these 10 earlier posts (usual result): 1350.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1434, \"predicted_log_ratio\": 0.95}",
+      "parsed": {
+        "predicted_views": 1434,
+        "predicted_log_ratio": 0.95
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-05\nPost title/caption: Beginning next Thursday, November 12, discover new perspectives on the natural world as art, science, and technology come together through #NightTales! Featured artist Maggie West shares more about her process in capturing the NHM Collections through her lens for this special activation\u2014thread.\nTheir latest 10 earlier post like counts (oldest to newest): [10, 19, 5, 275, 7, 9, 5, 9, 7, 13]\nMedian of these 10 earlier posts (usual result): 9.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 48, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 48,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-06\nPost title/caption: New Penny Arcade for your Friday! www.penny-arcade.com/comic/2026/1...\nTheir latest 10 earlier post like counts (oldest to newest): [319, 324, 166, 318, 247, 199, 74, 57, 90, 276]\nMedian of these 10 earlier posts (usual result): 223.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 199, \"predicted_log_ratio\": -0.0}",
+      "parsed": {
+        "predicted_views": 199,
+        "predicted_log_ratio": -0.0
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-08\nPost title/caption: Woodrow Wilson was committed to free trade in an age of global war whose belligerents did everything to prevent their enemies to trade. How did he resolve this challenge? cliosboardgames.wordpress.com/2026/11/01/w...\nTheir latest 10 earlier post like counts (oldest to newest): [11, 10, 3, 20, 2, 8, 2, 3, 8, 1]\nMedian of these 10 earlier posts (usual result): 5.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 49, \"predicted_log_ratio\": 0.7}",
+      "parsed": {
+        "predicted_views": 49,
+        "predicted_log_ratio": 0.7
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-05\nPost title/caption: Happy World Teachers Day! \ud83c\udf4e\ud83d\udcd5 From our classrooms in ABQ to our communities across New Mexico, we\u2019re grateful everyday for the teachers & educators helping shape our future leaders. Thank you for showing up & inspiring our students! As an APS kid, it was teachers who helped make my path possible!\u2764\ufe0f\nTheir latest 10 earlier post like counts (oldest to newest): [402, 595, 302, 1116, 198, 299, 705, 2902, 3074, 566]\nMedian of these 10 earlier posts (usual result): 580.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1000, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 1000,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-13\nPost title/caption: The people who just recently turned on Trump are so funny. They are like \"dang, turns out it isn't great to put a senile, racist moron in charge, and for some reason I am just realizing this now after 10 years of watching him\".\nTheir latest 10 earlier post like counts (oldest to newest): [106, 179, 82, 133, 94, 116, 96, 90, 161, 114]\nMedian of these 10 earlier posts (usual result): 110.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 150, \"predicted_log_ratio\": -0.000000}",
+      "parsed": {
+        "predicted_views": 150,
+        "predicted_log_ratio": -0.0
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-21\nPost title/caption: I posted a look at just one of the amazing handmade items in our upcoming Child's Play auction! www.penny-arcade.com/news/post/20...\nTheir latest 10 earlier post like counts (oldest to newest): [218, 111, 247, 409, 74, 165, 102, 256, 82, 149]\nMedian of these 10 earlier posts (usual result): 157.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 300, \"predicted_log_ratio\": -0.000000}",
+      "parsed": {
+        "predicted_views": 300,
+        "predicted_log_ratio": -0.0
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-29\nPost title/caption: - The daily video game history fact - Death Race (1976) challenged players to run over stick-figure \"gremlins,\" which newspapers and civic groups interpreted as humanoid pedestrians, sparking what is widely regarded as the first U.S. video-game moral panic. Gameplay: youtu.be/aBBtt72aJLA\nTheir latest 10 earlier post like counts (oldest to newest): [36, 30, 26, 31, 117, 46, 34, 26, 18, 21]\nMedian of these 10 earlier posts (usual result): 30.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 34, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 34,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-21\nPost title/caption: Time to get super baked and watch Colony \ud83e\udddf\u200d\u2642\ufe0f\nTheir latest 10 earlier post like counts (oldest to newest): [4, 7, 1, 1, 1, 8, 4, 5, 2, 1]\nMedian of these 10 earlier posts (usual result): 3.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 9, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 9,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-18\nPost title/caption: It's here. Grand Theft Auto 6 - our technical deep dive video, focusing first on the PS5 Pro/PS5 versions. Presented in 4K HDR: youtu.be/qsBU0bcpONA\nTheir latest 10 earlier post like counts (oldest to newest): [41, 18, 27, 42, 43, 34, 31, 28, 33, 38]\nMedian of these 10 earlier posts (usual result): 33.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 43, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 43,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-09-29\nPost title/caption: - The daily video game history fact - The Magnavox Odyssey (1972) was the first commercial home video game console. One of its included games, Table Tennis, directly inspired Atari\u2019s Pong arcade game later that year. Table Tennis gameplay: youtu.be/bfmL6l128JU\nTheir latest 10 earlier post like counts (oldest to newest): [33, 22, 30, 39, 37, 30, 32, 41, 34, 35]\nMedian of these 10 earlier posts (usual result): 33.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 35, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 35,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-04\nPost title/caption: Need a \ud83c\udf51 that wants it \ud83d\ude0f...\nTheir latest 10 earlier post like counts (oldest to newest): [1010, 1153, 665, 1330, 1305, 956, 771, 911, 1023, 872]\nMedian of these 10 earlier posts (usual result): 983.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1023, \"predicted_log_ratio\": 0.98}",
+      "parsed": {
+        "predicted_views": 1023,
+        "predicted_log_ratio": 0.98
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-22\nPost title/caption: Penny Arcade for Nov. 22nd 2006, 20 years ago today kicked off a Thanksgiving storyline that introduced Tycho's brother who I don't think we ever saw again. www.penny-arcade.com/comic/2006/1...\nTheir latest 10 earlier post like counts (oldest to newest): [64, 163, 80, 75, 92, 110, 98, 174, 136, 101]\nMedian of these 10 earlier posts (usual result): 99.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 101, \"predicted_log_ratio\": 0.0}",
+      "parsed": {
+        "predicted_views": 101,
+        "predicted_log_ratio": 0.0
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-08\nPost title/caption: Thursday Awakening in Autumn. This morning in Chicago.\nTheir latest 10 earlier post like counts (oldest to newest): [187, 80, 445, 40, 430, 1487, 1803, 96, 226, 477]\nMedian of these 10 earlier posts (usual result): 328.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 187, \"predicted_log_ratio\": 0.99}",
+      "parsed": {
+        "predicted_views": 187,
+        "predicted_log_ratio": 0.99
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-19\nPost title/caption: Alive Paul McCartney performs \u201cCut Me Some Slack\u201d with Dave Grohl, Krist Novoselic, and Pat Smear \u201cNirvana\u201d Written together during sessions for Sound City #CutMeSomeSlack #Nirvana #SoundCity youtu.be/7a8j_LEryAs\nTheir latest 10 earlier post like counts (oldest to newest): [48, 32, 19, 11, 14, 15, 26, 12, 13, 22]\nMedian of these 10 earlier posts (usual result): 17.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-09-30\nPost title/caption: Ahead of the season premiere of their hit sitcom Scrubs, Zach Braff and Donald Faison launched their podcast \u201cPhoning It In,\u201d which discusses their work with America\u2019s fastest 5G network. paletteswap.site/dif...\nTheir latest 10 earlier post like counts (oldest to newest): [96, 144, 176, 112, 240, 1807, 124, 319, 234, 242]\nMedian of these 10 earlier posts (usual result): 205.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 124, \"predicted_log_ratio\": -0.0}",
+      "parsed": {
+        "predicted_views": 124,
+        "predicted_log_ratio": -0.0
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-16\nPost title/caption: Ultimate Movie Series xkcd.com/3324/\nTheir latest 10 earlier post like counts (oldest to newest): [2087, 889, 2297, 2450, 1917, 5189, 2660, 3000, 14214, 2653]\nMedian of these 10 earlier posts (usual result): 2551.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 2653, \"predicted_log_ratio\": 0.0}",
+      "parsed": {
+        "predicted_views": 2653,
+        "predicted_log_ratio": 0.0
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-03\nPost title/caption: Review: Corsair HS80 V2 Max Wireless Headset: Unique Materials, Long Battery Life, Huge Bugs\nTheir latest 10 earlier post like counts (oldest to newest): [27, 21, 64, 42, 19, 31, 101, 43, 31, 18]\nMedian of these 10 earlier posts (usual result): 31.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 101, \"predicted_log_ratio\": 0.5}",
+      "parsed": {
+        "predicted_views": 101,
+        "predicted_log_ratio": 0.5
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-24\nPost title/caption: Hello everyone! Apologies for the delay. Please be assured that Justin is safe and sound at my cottage in Quercus Quag. He's currently preparing a logbook, which will be used to provide an account of his journey throughout the forest. #thelostforest #thefuture\nTheir latest 10 earlier post like counts (oldest to newest): [12, 10, 13, 2, 11, 9, 1, 24, 13, 12]\nMedian of these 10 earlier posts (usual result): 11.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 12, \"predicted_log_ratio\": 1.78}",
+      "parsed": {
+        "predicted_views": 12,
+        "predicted_log_ratio": 1.78
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-13\nPost title/caption: 25 years after the very first XBOX launched, Team XBOX came home to Seattle, the city where it all began, to close out our FanFest tour. Here's everything we announced today: news.xbox.com/en-us/2026/1...\nTheir latest 10 earlier post like counts (oldest to newest): [25, 12, 34, 32, 18, 15, 34, 15, 13, 15]\nMedian of these 10 earlier posts (usual result): 16.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 79, \"predicted_log_ratio\": 0.99}",
+      "parsed": {
+        "predicted_views": 79,
+        "predicted_log_ratio": 0.99
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-12\nPost title/caption: Come do your PhD with me! The Dyson School at Imperial College has 3 fully funded PhD studentships, 3.5y tuition and stipend, international candidates welcome. \ud83e\udef6 Apply by January 11, details here: www.imperial.ac.uk/design-engin... See \ud83e\uddf5\ud83d\udc47 for projects and ANOTHER PhD opportunity.\nTheir latest 10 earlier post like counts (oldest to newest): [2, 2, 1, 0, 3, 3, 0, 3, 3, 1]\nMedian of these 10 earlier posts (usual result): 2.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 4, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 4,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-06\nPost title/caption: How do physical systems stay secure across 20 to 40 year lifecycles? A new report from LF Research and the Civil Infrastructure Platform (CIP) marks the project's 10 year anniversary by unpacking how open source collaboration solves critical longevity and regulatory challenges. Read the report \ud83d\udc47\nTheir latest 10 earlier post like counts (oldest to newest): [8, 1, 7, 4, 6, 10, 10, 7, 6, 6]\nMedian of these 10 earlier posts (usual result): 6.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 39, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 39,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-20\nPost title/caption: Check out the first single from Slater!\nTheir latest 10 earlier post like counts (oldest to newest): [15, 11, 31, 35, 16, 11, 25, 8, 21, 55]\nMedian of these 10 earlier posts (usual result): 18.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 15, \"predicted_log_ratio\": 0.94}",
+      "parsed": {
+        "predicted_views": 15,
+        "predicted_log_ratio": 0.94
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-07\nPost title/caption: I will be co-streaming the World Championship Finals for Sonic Racing CrossWorlds on Friday, October 9th, at 9am Pacific, and we will have drops enabled during the stream! #SEGACreator\nTheir latest 10 earlier post like counts (oldest to newest): [10, 11, 7, 15, 4, 3, 3, 2, 13, 5]\nMedian of these 10 earlier posts (usual result): 6.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 18, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 18,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-19\nPost title/caption: A day off work - a trip to the zoo and then a game of #Earth. Today we played with the proboscis monkey and squirrel monkey. It was a close game - M did much better at the shared goal board and completed their tableau first, whilst A had lots of tree and (45) monkey points. #boardgames\nTheir latest 10 earlier post like counts (oldest to newest): [20, 7, 9, 14, 9, 9, 8, 12, 7, 17]\nMedian of these 10 earlier posts (usual result): 9.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 30, \"predicted_log_ratio\": 0.5}",
+      "parsed": {
+        "predicted_views": 30,
+        "predicted_log_ratio": 0.5
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-22\nPost title/caption: Competitive Agent Win Rates // #VALORANT\nTheir latest 10 earlier post like counts (oldest to newest): [2, 5, 7, 9, 4, 5, 4, 8, 7, 10]\nMedian of these 10 earlier posts (usual result): 6.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 13, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 13,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-14\nPost title/caption: Happy 30th birthday, [redacted] #OpenSource #community #KDE #FOSS\nTheir latest 10 earlier post like counts (oldest to newest): [3, 2, 3, 2, 6, 4, 1, 12, 4, 8]\nMedian of these 10 earlier posts (usual result): 3.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 17, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 17,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-22\nPost title/caption: Shade over Kanto is out NOW! \ud83d\udda4 Features: - 100+ additional Pok\u00e9mon from future gens - Moves, abilties and types from future gens - Unique story - Harder than traditional games - Easy and Nuzlocke Mode - Crude humor - QoL - More \u23ec\ufe0f Check it out \u23ec\ufe0f www.hackdex.app/hack/shade-o...\nTheir latest 10 earlier post like counts (oldest to newest): [6, 21, 12, 6, 10, 8, 12, 11, 30, 6]\nMedian of these 10 earlier posts (usual result): 10.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 49, \"predicted_log_ratio\": 0.7}",
+      "parsed": {
+        "predicted_views": 49,
+        "predicted_log_ratio": 0.7
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-22\nPost title/caption: The 7th Guest (PC, 1993)\nTheir latest 10 earlier post like counts (oldest to newest): [28, 22, 24, 32, 30, 32, 32, 29, 36, 24]\nMedian of these 10 earlier posts (usual result): 29.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 32, \"predicted_log_ratio\": 0.5}",
+      "parsed": {
+        "predicted_views": 32,
+        "predicted_log_ratio": 0.5
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-18\nPost title/caption: GTA 6: PS5 vs PS5 Pro, Xbox Series X and Series S: Which Console Plays Best?\nTheir latest 10 earlier post like counts (oldest to newest): [41, 18, 27, 42, 43, 34, 31, 28, 33, 38]\nMedian of these 10 earlier posts (usual result): 33.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 96, \"predicted_log_ratio\": 0.0}",
+      "parsed": {
+        "predicted_views": 96,
+        "predicted_log_ratio": 0.0
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-10\nPost title/caption: Woodrow Wilson fought tooth and nail at the Versailles peace conference to keep a racial equality clause out of the covenant for the League of Nations - much to the chagrin of Japan, the only non-white major power. Read more: cliosboardgames.wordpress.com/2026/11/01/w...\nTheir latest 10 earlier post like counts (oldest to newest): [3, 20, 2, 8, 2, 3, 8, 1, 7, 11]\nMedian of these 10 earlier posts (usual result): 5.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 49, \"predicted_log_ratio\": 0.0}",
+      "parsed": {
+        "predicted_views": 49,
+        "predicted_log_ratio": 0.0
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-05\nPost title/caption: \"The Great Irish Famine skilfully unpicks the contested histories of the tragic years 1845\u201349, years which have shaped Irish and diasporic nationalisms as well as British \u2018forgettings\u2019, and which live on in collective myths and memories.\" \u2014Catherine Hall Pre-order now!\nTheir latest 10 earlier post like counts (oldest to newest): [13, 25, 35, 17, 12, 24, 18, 10, 4, 14]\nMedian of these 10 earlier posts (usual result): 15.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-08\nPost title/caption: You're invited to the Bluesky Halloween party. Show off your costume\nTheir latest 10 earlier post like counts (oldest to newest): [1, 2, 3, 1, 0, 1, 1, 0, 0, 1]\nMedian of these 10 earlier posts (usual result): 1.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 4, \"predicted_log_ratio\": 0.95}",
+      "parsed": {
+        "predicted_views": 4,
+        "predicted_log_ratio": 0.95
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-06\nPost title/caption: KARMA: The Dark World (2025)\nTheir latest 10 earlier post like counts (oldest to newest): [15, 18, 15, 14, 13, 14, 20, 11, 13, 15]\nMedian of these 10 earlier posts (usual result): 14.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 15, \"predicted_log_ratio\": 0.97}",
+      "parsed": {
+        "predicted_views": 15,
+        "predicted_log_ratio": 0.97
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-29\nPost title/caption: [redacted] I never wanted to make such a pose with my articulated Loona, but here we are.\ud83d\ude2d This scene made a man cry! Thanks I guess. #loona #helluvaboss\nTheir latest 10 earlier post like counts (oldest to newest): [31, 21, 10, 11, 31, 16, 5, 5, 9, 5]\nMedian of these 10 earlier posts (usual result): 10.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 48, \"predicted_log_ratio\": 0.7}",
+      "parsed": {
+        "predicted_views": 48,
+        "predicted_log_ratio": 0.7
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-15\nPost title/caption: Upcoming Pok\u00e9mon Days (starting midnight in Japan): Nov 19: Scraggy & Scrafty Day (\u30ba\u30eb\u30ba\u30eb\u306e\u65e5), Zoroark Day (\u30be\u30ed\u30a2\u30fc\u30af\u306e\u65e5) Nov 21: Eevee Day (\u30a4\u30fc\u30d6\u30a4\u306e\u65e5) Nov 23: Chinchou & Lanturn Day (\u30c1\u30e7\u30f3\u30c1\u30fc\u3068\u30e9\u30f3\u30bf\u30fc\u30f3\u306e\u65e5), Grovyle Day (\u30b8\u30e5\u30d7\u30c8\u30eb\u306e\u65e5)\nTheir latest 10 earlier post like counts (oldest to newest): [54, 6, 7, 29, 10, 10, 13, 9, 8, 13]\nMedian of these 10 earlier posts (usual result): 10.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-28\nPost title/caption: In today's The \ud83c\udf83 Mourning Grind \ud83c\udf83 we provide a few tips to add horror elements to your next #TTRPG adventure youtube.com/shorts/1G4oq...\nTheir latest 10 earlier post like counts (oldest to newest): [4, 8, 2, 7, 4, 13, 7, 2, 4, 2]\nMedian of these 10 earlier posts (usual result): 4.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 59, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 59,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-07\nPost title/caption: Museum Morning. Autumn accents around the Museum of Science and Industry on Saturday morning in Chicago's Hyde Park.\nTheir latest 10 earlier post like counts (oldest to newest): [123, 468, 270, 522, 219, 271, 363, 566, 605, 212]\nMedian of these 10 earlier posts (usual result): 317.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 123, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 123,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-09\nPost title/caption: From Blender to in the game. See how the Demi devs are handcrafting their world.\nTheir latest 10 earlier post like counts (oldest to newest): [9, 15, 10, 22, 10, 16, 9, 17, 14, 11]\nMedian of these 10 earlier posts (usual result): 12.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 38, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 38,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-21\nPost title/caption: Usagi Shima: Bunny Island (2026)\nTheir latest 10 earlier post like counts (oldest to newest): [11, 15, 17, 16, 23, 10, 19, 23, 21, 28]\nMedian of these 10 earlier posts (usual result): 18.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 40, \"predicted_log_ratio\": -0.000000}",
+      "parsed": {
+        "predicted_views": 40,
+        "predicted_log_ratio": -0.0
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-17\nPost title/caption: Beware of seagulls! Hungry Horrors is a deckbuilding adventure through British & Irish cuisine and mythology, where you don\u2019t fight monsters, you feed them. You play a spoilt princess who has no interest in being part of any adventure, but unfortunately your kingdom is taken by ravenous monsters.\nTheir latest 10 earlier post like counts (oldest to newest): [19, 17, 38, 17, 16, 7, 18, 20, 6, 83]\nMedian of these 10 earlier posts (usual result): 17.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 40, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 40,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-10\nPost title/caption: Woodo (2026)\nTheir latest 10 earlier post like counts (oldest to newest): [13, 18, 15, 13, 16, 11, 10, 24, 22, 20]\nMedian of these 10 earlier posts (usual result): 15.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 17, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 17,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-22\nPost title/caption: EXCLUSIVE GRAND THEFT AUTO VI FOOTAGE: www.twitch.tv/paletteswapmag\nTheir latest 10 earlier post like counts (oldest to newest): [120, 147, 558, 119, 53, 741, 478, 250, 242, 7]\nMedian of these 10 earlier posts (usual result): 194.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 147, \"predicted_log_ratio\": 0.92}",
+      "parsed": {
+        "predicted_views": 147,
+        "predicted_log_ratio": 0.92
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-10\nPost title/caption: GTA 6 PS5 Pro Upgrades Finally Revealed: Frame-Rate, Upscaling, Ray Tracing Confirmed\nTheir latest 10 earlier post like counts (oldest to newest): [14, 23, 21, 65, 36, 37, 46, 49, 46, 103]\nMedian of these 10 earlier posts (usual result): 41.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 103, \"predicted_log_ratio\": 0.8}",
+      "parsed": {
+        "predicted_views": 103,
+        "predicted_log_ratio": 0.8
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-31\nPost title/caption: Don\u2019t call. I\u2019m on demon time \ud83d\ude08\nTheir latest 10 earlier post like counts (oldest to newest): [142, 24, 31, 16, 13, 75, 33, 61, 8, 35]\nMedian of these 10 earlier posts (usual result): 32.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 190, \"predicted_log_ratio\": -0.000000}",
+      "parsed": {
+        "predicted_views": 190,
+        "predicted_log_ratio": -0.0
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-16\nPost title/caption: Poubelle City is a dark comedy and absurd visual novel set in a fictional French city. The game is short, taking around 10\u201320 minutes to complete, but it has 12 endings that can be pretty tricky to unlock. store.steampowered.com/app/3856700/... #indiegame #indiedev #steam\nTheir latest 10 earlier post like counts (oldest to newest): [10, 9, 8, 4, 4, 5, 7, 7, 4, 11]\nMedian of these 10 earlier posts (usual result): 7.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 11, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 11,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-09-30\nPost title/caption: DOKAPOCALYPSE: Act 1: Peace: The Big Walk www.youtube.com/live/3tdZd38... www.twitch.tv/woolieversus\nTheir latest 10 earlier post like counts (oldest to newest): [50, 255, 41, 197, 41, 165, 109, 46, 86, 84]\nMedian of these 10 earlier posts (usual result): 85.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 105, \"predicted_log_ratio\": -0.000000}",
+      "parsed": {
+        "predicted_views": 105,
+        "predicted_log_ratio": -0.0
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-24\nPost title/caption: Ohio, let's do what we can to elect [redacted] as your next Governor and [redacted] as your next U.S. Senator! They\u2019ve dedicated their lives to fighting on behalf of all Ohioans.\nTheir latest 10 earlier post like counts (oldest to newest): [2652, 5220, 15060, 12871, 1940, 17023, 2860, 1778, 2917, 5513]\nMedian of these 10 earlier posts (usual result): 4068.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1940, \"predicted_log_ratio\": 0.99}",
+      "parsed": {
+        "predicted_views": 1940,
+        "predicted_log_ratio": 0.99
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-19\nPost title/caption: On a cold dark afternoon, A decided to solo play some games. Three unsuccessful attempts at #Onirim and a victory against the Automa in #WingspanPocket. A has also been attempting to get past the 2nd level boss in #SlayTheSpire on the Switch. #boardgames\nTheir latest 10 earlier post like counts (oldest to newest): [6, 13, 15, 15, 20, 12, 20, 9, 21, 9]\nMedian of these 10 earlier posts (usual result): 14.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 78, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 78,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-30\nPost title/caption: Today\u2019s an Alice Donut kind of day, I think\nTheir latest 10 earlier post like counts (oldest to newest): [4, 8, 6, 3, 2, 2, 3, 5, 7, 2]\nMedian of these 10 earlier posts (usual result): 3.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 19, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 19,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-08\nPost title/caption: If you long for claustrophobic PS1-era sci-fi horror with a narrative focus... Well, a brand-new demo for DERELIKT from [redacted] is out now! www.youtube.com/watch?v=Y8ct...\nTheir latest 10 earlier post like counts (oldest to newest): [3, 0, 13, 0, 3, 5, 1, 0, 0, 10]\nMedian of these 10 earlier posts (usual result): 2.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-19\nPost title/caption: Silver Pines should be on your radar, and we chat why, plus more in our most unhinged main topic to date! \ud83c\udf99\ufe0f Watch or listen: linktr.ee/pixelparents Join our FREE Discord: discord.gg/XpwXctfYeE\nTheir latest 10 earlier post like counts (oldest to newest): [0, 0, 0, 1, 0, 0, 2, 2, 0, 0]\nMedian of these 10 earlier posts (usual result): 0.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 3, \"predicted_log_ratio\": -4.5}",
+      "parsed": {
+        "predicted_views": 3,
+        "predicted_log_ratio": -4.5
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-16\nPost title/caption: Autumn in Chicago\u2019s South Loop / Chinatown.\nTheir latest 10 earlier post like counts (oldest to newest): [430, 407, 79, 753, 159, 326, 350, 413, 396, 305]\nMedian of these 10 earlier posts (usual result): 373.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 812, \"predicted_log_ratio\": 0.95}",
+      "parsed": {
+        "predicted_views": 812,
+        "predicted_log_ratio": 0.95
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-20\nPost title/caption: NASW Members: Please join us online for the 2026 Annual Member Meeting! Meet your new Board of Directors, hear our organization's yearly business update, and celebrate our latest McGurgan Service Award recipient. See you all Wednesday, November 4:\nTheir latest 10 earlier post like counts (oldest to newest): [3, 4, 0, 4, 3, 4, 4, 1, 4, 4]\nMedian of these 10 earlier posts (usual result): 4.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 5, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 5,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-14\nPost title/caption: In honour of Broken Sword Day, here's my beautiful copy of the PC big box in all its glory. Love it!\nTheir latest 10 earlier post like counts (oldest to newest): [0, 5, 7, 3, 5, 10, 1, 1, 2, 0]\nMedian of these 10 earlier posts (usual result): 2.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-02\nPost title/caption: Here's our top 5 picks for the best indie game landscapes to look out on while you ponder. \ud83c\udf32\nTheir latest 10 earlier post like counts (oldest to newest): [3, 0, 13, 0, 3, 5, 1, 0, 0, 10]\nMedian of these 10 earlier posts (usual result): 2.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 14, \"predicted_log_ratio\": 0.98}",
+      "parsed": {
+        "predicted_views": 14,
+        "predicted_log_ratio": 0.98
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-02\nPost title/caption: Knightmare! \u2764\ufe0f\nTheir latest 10 earlier post like counts (oldest to newest): [0, 1, 1, 3, 1, 5, 0, 2, 4, 5]\nMedian of these 10 earlier posts (usual result): 1.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 7, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 7,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-15\nPost title/caption: Morning \ud83e\udd71\nTheir latest 10 earlier post like counts (oldest to newest): [418, 23, 29, 374, 69, 15, 56, 64, 37, 23]\nMedian of these 10 earlier posts (usual result): 46.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 15, \"predicted_log_ratio\": 0.99}",
+      "parsed": {
+        "predicted_views": 15,
+        "predicted_log_ratio": 0.99
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-05\nPost title/caption: There's a play of Vincenzo Patronico's Perfection currently running at the Volksb\u00fchne theater. We would be very interested to hear how this was done. If you go, let us know.\nTheir latest 10 earlier post like counts (oldest to newest): [9, 7, 7, 2, 10, 2, 4, 4, 12, 15]\nMedian of these 10 earlier posts (usual result): 7.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 13, \"predicted_log_ratio\": -0.8}",
+      "parsed": {
+        "predicted_views": 13,
+        "predicted_log_ratio": -0.8
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-05\nPost title/caption: \ud83c\udfb6 Plateforme, puzzles et fl\u00fbte de paon vous attendent dans Colorbound, dont la sortie est d'ores et d\u00e9j\u00e0 programm\u00e9e pour le 12 octobre prochain. Un titre assur\u00e9ment \u00e0 surveiller, tant il semble nous proposer une aventure des plus intriguantes.\nTheir latest 10 earlier post like counts (oldest to newest): [4, 9, 10, 20, 15, 6, 12, 3, 8, 10]\nMedian of these 10 earlier posts (usual result): 9.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.7}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.7
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-07\nPost title/caption: Mark Seibert composed for Sierra's King's Quest and the Quest For Glory series, Leisure Suit Larry, Phantasmagoria and many more! Mark and Debbie join our Sierra On-Line reunion! Tickets at tinyurl.com/3a5hdpw4 #prge #prge2025 #retrogaming #SIERRA\nTheir latest 10 earlier post like counts (oldest to newest): [23, 10, 11, 12, 10, 18, 4, 9, 14, 8]\nMedian of these 10 earlier posts (usual result): 10.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-13\nPost title/caption: Soak It All In. Autumn in Chicago.\nTheir latest 10 earlier post like counts (oldest to newest): [1487, 1803, 96, 226, 477, 68, 1790, 235, 141, 245]\nMedian of these 10 earlier posts (usual result): 240.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1487, \"predicted_log_ratio\": 0.999999}",
+      "parsed": {
+        "predicted_views": 1487,
+        "predicted_log_ratio": 0.999999
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-10\nPost title/caption: Are you headed to SF for [redacted] next week? Or maybe you're already in SF for non-internet standards reasons? Come out and hang with protocol architects [redacted] and [redacted] and all-around good time [redacted]\nTheir latest 10 earlier post like counts (oldest to newest): [107, 43, 17, 101, 69, 110, 42, 224, 59, 55]\nMedian of these 10 earlier posts (usual result): 64.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 108, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 108,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-09\nPost title/caption: [redacted] has begun and our eyes are peeled! We cannot wait for you to see Battle Vision alongside so many incredible games today \u2728 Check out one of our artist\u2019s animation process during the showcase! #UnmistakableFestival\nTheir latest 10 earlier post like counts (oldest to newest): [3, 4, 8, 6, 8, 4, 14, 7, 5, 9]\nMedian of these 10 earlier posts (usual result): 6.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-20\nPost title/caption: WE FINALLY FOUND THE AXOLOTLS! Now my quest to tame them all can finally begin! As always, my streams are super chill. You're welcome to come lurk, but if you feel up to talking, I'd love to chat! youtube.com/live/mEwrAPk...\nTheir latest 10 earlier post like counts (oldest to newest): [14, 3, 3, 1, 2, 2, 2, 7, 2, 0]\nMedian of these 10 earlier posts (usual result): 2.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 58, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 58,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-20\nPost title/caption: We are SHOW back tomorrow! .. Never been more back!\nTheir latest 10 earlier post like counts (oldest to newest): [0, 0, 1, 0, 0, 0, 0, 0, 0, 0]\nMedian of these 10 earlier posts (usual result): 0.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 3, \"predicted_log_ratio\": -4.5}",
+      "parsed": {
+        "predicted_views": 3,
+        "predicted_log_ratio": -4.5
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-20\nPost title/caption: Our editorial director, Edwin Frank, recounts the history of NYRB Classics and his philosophy on publishing, paperbacks, translation, and editing. Really nice interview at Life on Books with Tony and Andy.\nTheir latest 10 earlier post like counts (oldest to newest): [4, 2, 2, 15, 1, 1, 30, 4, 18, 23]\nMedian of these 10 earlier posts (usual result): 4.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 23, \"predicted_log_ratio\": 0.97}",
+      "parsed": {
+        "predicted_views": 23,
+        "predicted_log_ratio": 0.97
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-03\nPost title/caption: Today\u2019s the day! \ud83c\udf93\u2728 Wishing the very best to all the IC students taking the stage at today's Magistrale. Time to celebrate your master\u2019s degrees and everything you've achieved! Congratulations! \ud83c\udf89 #EPFL #IC #Magistrale #Graduation\nTheir latest 10 earlier post like counts (oldest to newest): [1, 0, 0, 1, 0, 0, 1, 2, 1, 1]\nMedian of these 10 earlier posts (usual result): 1.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 4, \"predicted_log_ratio\": 0.95}",
+      "parsed": {
+        "predicted_views": 4,
+        "predicted_log_ratio": 0.95
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-17\nPost title/caption: Les #concerts des 40 ans de #Zelda passeront par la [redacted] en novembre 2027 pour 3 repr\u00e9sentations. Plus d'infos sur notre news : www.[redacted].com/news/2026/11...\nTheir latest 10 earlier post like counts (oldest to newest): [5, 1, 7, 3, 3, 2, 6, 3, 1, 3]\nMedian of these 10 earlier posts (usual result): 3.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 18, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 18,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-09\nPost title/caption: Yesterday's livestream is now available atproto.com/off-protocol...\nTheir latest 10 earlier post like counts (oldest to newest): [27, 69, 49, 106, 76, 72, 34, 59, 146, 59]\nMedian of these 10 earlier posts (usual result): 64.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 85, \"predicted_log_ratio\": -0.000000}",
+      "parsed": {
+        "predicted_views": 85,
+        "predicted_log_ratio": -0.0
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-10\nPost title/caption: Boutta go see digger I'll update on my thoughts after. Theres already a lot of people in this theater who clearly dont understand what this movie is. I'm curious how many walk out before it ends\nTheir latest 10 earlier post like counts (oldest to newest): [7, 2, 4, 3, 4, 6, 2, 2, 4, 3]\nMedian of these 10 earlier posts (usual result): 3.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 8, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 8,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-07\nPost title/caption: Weekend Update: 11/7/2026 Welcome to the Cannibal Halfling Weekend Update! Start your weekend with a chunk of RPG news from the past week. We have the week\u2019s top sellers, industry news stories, something from the archives, and discussions from elsewhere online.\nTheir latest 10 earlier post like counts (oldest to newest): [12, 9, 10, 2, 15, 6, 3, 2, 2, 3]\nMedian of these 10 earlier posts (usual result): 4.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 18, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 18,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-10\nPost title/caption: Happy 22nd Birthday to Halo 2 22 years ago today we started dual wielding and partying up in multiplayer.\nTheir latest 10 earlier post like counts (oldest to newest): [15, 38, 18, 30, 37, 6, 32, 20, 8, 38]\nMedian of these 10 earlier posts (usual result): 25.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 49, \"predicted_log_ratio\": -0.000000}",
+      "parsed": {
+        "predicted_views": 49,
+        "predicted_log_ratio": -0.0
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-04\nPost title/caption: Congrats to everyone who got in!\nTheir latest 10 earlier post like counts (oldest to newest): [4, 7, 17, 35, 16, 1, 2, 2, 3, 10]\nMedian of these 10 earlier posts (usual result): 5.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.98}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.98
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-08\nPost title/caption: Cities can serve as refugia for plants as the climate changes, according to a satellite-based study that finds that vegetation has higher levels of resilience to climate stress in cities than in surrounding rural areas\u2014mostly due to watering. In PNAS: [redacted]\nTheir latest 10 earlier post like counts (oldest to newest): [3, 3, 2, 10, 1, 7, 2, 7, 3, 3]\nMedian of these 10 earlier posts (usual result): 3.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.95}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.95
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-15\nPost title/caption: Today, a near-final version of Minecraft 1.0 is uploaded to minecraft.net. While it is practically identical to the publicly available RC2, \"tominecon.7z\" is password-protected, as it's meant to ensure Mojang's access to the master copy while in America. Nobody notices, for now... #minecraft\nTheir latest 10 earlier post like counts (oldest to newest): [0, 1, 0, 1, 0, 1, 0, 1, 1, 0]\nMedian of these 10 earlier posts (usual result): 0.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 34, \"predicted_log_ratio\": 0.98}",
+      "parsed": {
+        "predicted_views": 34,
+        "predicted_log_ratio": 0.98
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-21\nPost title/caption: Every year, our office spends the holiday season volunteering across our community. Today, we spent the day at Roadrunner Food Bank, helping distribute food to families preparing for Thanksgiving.\nTheir latest 10 earlier post like counts (oldest to newest): [1526, 685, 698, 3479, 1162, 1434, 1267, 1033, 4517, 1236]\nMedian of these 10 earlier posts (usual result): 1251.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1236, \"predicted_log_ratio\": 0.0}",
+      "parsed": {
+        "predicted_views": 1236,
+        "predicted_log_ratio": 0.0
+      }
+    },
+    {
+      "split": "seen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-28\nPost title/caption: Dolores Huerta\u2019s vision and courage helped shape the history of California and the fight for civil rights. Through decades of organizing, she championed the dignity of working people and the power of communities to create meaningful change.\nTheir latest 10 earlier post like counts (oldest to newest): [31, 2, 15, 8, 3, 18, 10, 13, 11, 10]\nMedian of these 10 earlier posts (usual result): 10.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-06\nPost title/caption: It\u2019s time for Trilobite Tuesday! For decades, the Lower Cambrian trilobite Bristolia insolens was recognized almost exclusively from the disarticulated exuviae, or cast-off exoskeletons, of its distinctively shaped head section.\nTheir latest 10 earlier post like counts (oldest to newest): [73, 172, 53, 48, 39, 2, 191, 91, 41, 43]\nMedian of these 10 earlier posts (usual result): 50.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.0}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-06\nPost title/caption: #MusicChallenge #IsmuasMonthOfMusic Day 7- A Song That Became Famous Through A Cover Johnny Cash's cover of NIN \"Hurt\" www.youtube.com/watch?v=8AHC...\nTheir latest 10 earlier post like counts (oldest to newest): [23, 15, 17, 20, 14, 16, 14, 17, 24, 24]\nMedian of these 10 earlier posts (usual result): 17.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 17, \"predicted_log_ratio\": -0.9}",
+      "parsed": {
+        "predicted_views": 17,
+        "predicted_log_ratio": -0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-08\nPost title/caption: \ud83d\udc68\u200d\ud83e\uddb1\ud83d\udcac\ud83d\udde8\ud83d\udc68\nTheir latest 10 earlier post like counts (oldest to newest): [298, 478, 283, 257, 316, 204, 2884, 1013, 39, 558]\nMedian of these 10 earlier posts (usual result): 307.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 558, \"predicted_log_ratio\": 0.999999}",
+      "parsed": {
+        "predicted_views": 558,
+        "predicted_log_ratio": 0.999999
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-06\nPost title/caption: \u2694\ufe0f\u270a\ufe0f\ud83e\udd1d\u2696\ufe0f\nTheir latest 10 earlier post like counts (oldest to newest): [411, 41, 997, 773, 298, 478, 283, 257, 316, 204]\nMedian of these 10 earlier posts (usual result): 307.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 411, \"predicted_log_ratio\": 0.0}",
+      "parsed": {
+        "predicted_views": 411,
+        "predicted_log_ratio": 0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-18\nPost title/caption: Congratulations to Shibo Ai, Shao Chen Zhang, Hugo Lefeuvre, and Margo Seltzer for winning the Distinguished Paper Award at CCS 2026 in the Netherlands this week for their paper, \u201cCharacterizing and Detecting Bugs at the Interfaces of OpenBSD Privilege-Separated Programs.\u201d\nTheir latest 10 earlier post like counts (oldest to newest): [5, 1, 2, 2, 5, 0, 0, 1, 3, 0]\nMedian of these 10 earlier posts (usual result): 1.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 4, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 4,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-12\nPost title/caption: Back to the regular schedule \ud83d\udcaa\ud83c\udffc\nTheir latest 10 earlier post like counts (oldest to newest): [616, 627, 497, 581, 3915, 1600, 592, 980, 1094, 2548]\nMedian of these 10 earlier posts (usual result): 803.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1094, \"predicted_log_ratio\": -0.000000}",
+      "parsed": {
+        "predicted_views": 1094,
+        "predicted_log_ratio": -0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-31\nPost title/caption: 'Philosophy drives a smart existential thriller' \u2013 James Smart in the Guardian on Time Being by Jude Cook. A philosophy professor faces a moral dilemma of her own, with her career, health and a police investigation all closing in. Published by Salt, \u00a310.99. #TimeBeing #JudeCook #ReadIndie\nTheir latest 10 earlier post like counts (oldest to newest): [4, 5, 3, 5, 5, 7, 42, 7, 3, 5]\nMedian of these 10 earlier posts (usual result): 5.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 8, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 8,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-20\nPost title/caption: A young Cooper's Hawk flew in and perched over the nature trail. I didn't hear any chipmunk nor small bird warnings (which usually happens when these birds show up) until the hawk flew off.\nTheir latest 10 earlier post like counts (oldest to newest): [895, 511, 650, 749, 1032, 568, 499, 748, 662, 1087]\nMedian of these 10 earlier posts (usual result): 705.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1087, \"predicted_log_ratio\": 0.0}",
+      "parsed": {
+        "predicted_views": 1087,
+        "predicted_log_ratio": 0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-11\nPost title/caption: New to Michelle Lovric? Start with The Puffin: Venice, 1817, a milliner with a rebel arsenal, a poet and a very clever puffin. \u2018Devilishly clever, fiendishly comic\u2019 \u2013 Elizabeth Gilbert. \u00a314.99 www.saltpublishing.com/products/the... #BookSky\nTheir latest 10 earlier post like counts (oldest to newest): [2, 10, 5, 11, 5, 10, 5, 7, 3, 8]\nMedian of these 10 earlier posts (usual result): 6.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-11\nPost title/caption: For this sunday cumday let's see how see-through cum makes my white jock (Thanks for 19K)\nTheir latest 10 earlier post like counts (oldest to newest): [1441, 966, 691, 534, 549, 211, 706, 489, 577, 608]\nMedian of these 10 earlier posts (usual result): 592.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1441, \"predicted_log_ratio\": 0.0}",
+      "parsed": {
+        "predicted_views": 1441,
+        "predicted_log_ratio": 0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-17\nPost title/caption: Honestly one of my greatest achievements\nTheir latest 10 earlier post like counts (oldest to newest): [3, 7, 8, 1, 7, 9, 6, 2, 3, 8]\nMedian of these 10 earlier posts (usual result): 6.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 40, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 40,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-28\nPost title/caption: Silent Hill Nurse Cosplay\ud83d\udd2a\ud83e\ude78 #silenthill Not AI \ud83d\udeab It\u2019s been an insanely busy spooky season for me- while I haven\u2019t been able to take any new cosplay pics in a MINUTE I\u2019ve been having a lot of fun re-editing some old cosplay pics from previous years \ud83d\udc96 #nurse #silenthillnurse #silenthill2 #horror\nTheir latest 10 earlier post like counts (oldest to newest): [1, 0, 3, 0, 0, 1, 1, 2, 1, 1]\nMedian of these 10 earlier posts (usual result): 1.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 4, \"predicted_log_ratio\": 0.95}",
+      "parsed": {
+        "predicted_views": 4,
+        "predicted_log_ratio": 0.95
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-29\nPost title/caption: next-20261029: linux-next Version: next-20261029 (linux-next) Released: 2026-10-29 [redacted] #linux #kernel\nTheir latest 10 earlier post like counts (oldest to newest): [1, 4, 1, 1, 0, 1, 0, 0, 1, 1]\nMedian of these 10 earlier posts (usual result): 1.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 35, \"predicted_log_ratio\": 0.8}",
+      "parsed": {
+        "predicted_views": 35,
+        "predicted_log_ratio": 0.8
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-23\nPost title/caption: Is there a Bluesky client thats optimised for Duo?\nTheir latest 10 earlier post like counts (oldest to newest): [7, 8, 1, 7, 9, 6, 2, 3, 8, 8]\nMedian of these 10 earlier posts (usual result): 7.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 14, \"predicted_log_ratio\": 0.5}",
+      "parsed": {
+        "predicted_views": 14,
+        "predicted_log_ratio": 0.5
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-04\nPost title/caption: A book says it all at Christmas. Historical fiction to give: The Puffin, The Tribe, Elizabeth and Ruth, The Maternal Element and Wash. www.saltpublishing.com/collections/... #SaltBooks #ChristmasBooks\nTheir latest 10 earlier post like counts (oldest to newest): [3, 5, 5, 7, 42, 7, 3, 5, 3, 3]\nMedian of these 10 earlier posts (usual result): 5.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 89, \"predicted_log_ratio\": -0.0}",
+      "parsed": {
+        "predicted_views": 89,
+        "predicted_log_ratio": -0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-27\nPost title/caption: A warbler I see maybe a few times a year, an Orange-crowned Warbler. I've never seen the orange crown, but maybe one day!\nTheir latest 10 earlier post like counts (oldest to newest): [631, 588, 757, 638, 868, 962, 762, 499, 1090, 916]\nMedian of these 10 earlier posts (usual result): 759.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1090, \"predicted_log_ratio\": -0.000000}",
+      "parsed": {
+        "predicted_views": 1090,
+        "predicted_log_ratio": -0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-05\nPost title/caption: One of my favourite indies of all time has its birthday today! \ud83e\udd73 Go show some love!\nTheir latest 10 earlier post like counts (oldest to newest): [17, 8, 6, 16, 12, 10, 11, 18, 9, 17]\nMedian of these 10 earlier posts (usual result): 11.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 34, \"predicted_log_ratio\": -0.0000}",
+      "parsed": {
+        "predicted_views": 34,
+        "predicted_log_ratio": -0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-28\nPost title/caption: Welcome watchers of illusion, #Bluesky and #SNES fans! Halloween week continues with a SNES classic, Zombies ate my Neighbors. A fun little game with some tongue in cheek gags! #Zombiesatemyneighbors #zombiessnes #snesgames #sneshorror #konami #lucasarts #supernintendo #retrogaming #snesreview\nTheir latest 10 earlier post like counts (oldest to newest): [6, 5, 1, 0, 2, 4, 4, 1, 4, 2]\nMedian of these 10 earlier posts (usual result): 3.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 7, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 7,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-26\nPost title/caption: 6.18.59: longterm Version: 6.18.59 (longterm) Released: 2026-10-26 Source: linux-6.18.59.tar.xz PGP Signature: linux-6.18.59.tar.sign Patch: full ( incremental ) ChangeLog: ChangeLog-6.18.59 [redacted] #linux #kernel\nTheir latest 10 earlier post like counts (oldest to newest): [0, 0, 1, 0, 0, 0, 2, 1, 1, 4]\nMedian of these 10 earlier posts (usual result): 0.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 3, \"predicted_log_ratio\": 0.7}",
+      "parsed": {
+        "predicted_views": 3,
+        "predicted_log_ratio": 0.7
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-08\nPost title/caption: A curious White-breasted Nuthatch, wondering if any sunflower seeds will be offered (which they were after this photo.)\nTheir latest 10 earlier post like counts (oldest to newest): [644, 598, 1619, 1042, 663, 1034, 1445, 853, 1261, 718]\nMedian of these 10 earlier posts (usual result): 943.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1034, \"predicted_log_ratio\": 0.0}",
+      "parsed": {
+        "predicted_views": 1034,
+        "predicted_log_ratio": 0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-08\nPost title/caption: \ud83d\udebb\ud83d\udebd\ud83d\udca7\ud83c\udf0a\nTheir latest 10 earlier post like counts (oldest to newest): [710, 422, 685, 165, 215, 1126, 859, 961, 449, 727]\nMedian of these 10 earlier posts (usual result): 697.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 3208, \"predicted_log_ratio\": -0.000000}",
+      "parsed": {
+        "predicted_views": 3208,
+        "predicted_log_ratio": -0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-05\nPost title/caption: Dyslexia diary entry #537: Today I thought I signed an email with \"have a lovely week!\" What I actually wrote was \"have a lonely week!\"\nTheir latest 10 earlier post like counts (oldest to newest): [6, 1, 9, 20, 14, 13, 3, 18, 12, 9]\nMedian of these 10 earlier posts (usual result): 10.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-04\nPost title/caption: Asterix Komami 1992\nTheir latest 10 earlier post like counts (oldest to newest): [9, 25, 7, 28, 12, 30, 28, 31, 40, 6]\nMedian of these 10 earlier posts (usual result): 26.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-15\nPost title/caption: Final day of the #BLFC Black Market! Don't miss the USS Ambush before it leaves port!\nTheir latest 10 earlier post like counts (oldest to newest): [22, 14, 52, 15, 38, 24, 21, 134, 8, 11]\nMedian of these 10 earlier posts (usual result): 21.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 11, \"predicted_log_ratio\": 0.97}",
+      "parsed": {
+        "predicted_views": 11,
+        "predicted_log_ratio": 0.97
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-28\nPost title/caption: AI could never! \ud83d\udeab\u2665\ufe0f #rubygloom I miss the times where when you saw amazing art you knew there was a team who was putting their whole heart into the project \ud83e\udd7a #doomkitty #skullboy #misery #iris\nTheir latest 10 earlier post like counts (oldest to newest): [1, 0, 3, 0, 0, 1, 1, 2, 1, 1]\nMedian of these 10 earlier posts (usual result): 1.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 4, \"predicted_log_ratio\": 0.95}",
+      "parsed": {
+        "predicted_views": 4,
+        "predicted_log_ratio": 0.95
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-26\nPost title/caption: That\u2019s it- you\u2019re going in the diary \u270d\ud83c\udffb\ud83c\udf80\ud83c\udf38\nTheir latest 10 earlier post like counts (oldest to newest): [3, 1, 1, 0, 3, 0, 0, 1, 1, 2]\nMedian of these 10 earlier posts (usual result): 1.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 4, \"predicted_log_ratio\": 0.95}",
+      "parsed": {
+        "predicted_views": 4,
+        "predicted_log_ratio": 0.95
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-26\nPost title/caption: Peregrine Falcons are not frequent visitors to the park, so it was a special treat to have this juvenile make a visit. The bird perched for a few minutes before speeding off across the lake.\nTheir latest 10 earlier post like counts (oldest to newest): [385, 704, 714, 731, 631, 588, 757, 638, 868, 962]\nMedian of these 10 earlier posts (usual result): 709.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.0}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-26\nPost title/caption: \u00c9 TETRA !!!!!! \u2b50\u2b50\u2b50\u2b50\nTheir latest 10 earlier post like counts (oldest to newest): [1, 8, 8, 1, 1, 2, 0, 2, 1, 0]\nMedian of these 10 earlier posts (usual result): 1.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 34, \"predicted_log_ratio\": 0.95}",
+      "parsed": {
+        "predicted_views": 34,
+        "predicted_log_ratio": 0.95
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-05\nPost title/caption: FFS at every face and day spa. Vaginalplastis available at every bodega. There enough room for more then one Bodega pussy. Ozempic in every public fountain. Complementary rosin dabs at every costco. This is the future we wanted.\nTheir latest 10 earlier post like counts (oldest to newest): [10, 12, 8, 8, 4, 0, 4, 0, 8, 0]\nMedian of these 10 earlier posts (usual result): 6.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 37, \"predicted_log_ratio\": -0.9}",
+      "parsed": {
+        "predicted_views": 37,
+        "predicted_log_ratio": -0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-09\nPost title/caption: Louis de Berni\u00e8res feature in Norfolk Magazine \ud83e\udd73 www.greatbritishlife.co.uk/magazines/no...\nTheir latest 10 earlier post like counts (oldest to newest): [5, 9, 3, 7, 4, 6, 18, 10, 2, 4]\nMedian of these 10 earlier posts (usual result): 5.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 20, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 20,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-21\nPost title/caption: 6.12.114: longterm Version: 6.12.114 (longterm) Released: 2026-10-21 Source: linux-6.12.114.tar.xz PGP Signature: linux-6.12.114.tar.sign Patch: full ( incremental ) ChangeLog: ChangeLog-6.12.114 [redacted] #linux #kernel\nTheir latest 10 earlier post like counts (oldest to newest): [1, 1, 1, 2, 1, 4, 2, 0, 1, 1]\nMedian of these 10 earlier posts (usual result): 1.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-19\nPost title/caption: \ud83d\udcabHave you heard? The Museum will be open *until 8 pm* on Saturdays through January 30 (except December 12). Additionally, enjoy extended holiday hours in November and December. Photos: Alvaro Keding and Daniel Kim/\u00a9 AMNH\nTheir latest 10 earlier post like counts (oldest to newest): [132, 86, 38, 66, 86, 41, 57, 154, 37, 113]\nMedian of these 10 earlier posts (usual result): 76.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 113, \"predicted_log_ratio\": 0.0}",
+      "parsed": {
+        "predicted_views": 113,
+        "predicted_log_ratio": 0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-10\nPost title/caption: Sandhill Crane couple bowing to each other.\nTheir latest 10 earlier post like counts (oldest to newest): [663, 1034, 1445, 853, 1261, 718, 1066, 1222, 589, 764]\nMedian of these 10 earlier posts (usual result): 943.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1222, \"predicted_log_ratio\": 0.98}",
+      "parsed": {
+        "predicted_views": 1222,
+        "predicted_log_ratio": 0.98
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-11\nPost title/caption: I finally got to meet Dr. Uch\u00e9 Blackstock! [redacted] has been someone I have deeply admired in the science and health world. The ways that she creates medical access and helps people make informed decisions about their health is truly special. Check her out!\nTheir latest 10 earlier post like counts (oldest to newest): [118, 336, 39, 726, 157, 41, 181, 107, 367, 145]\nMedian of these 10 earlier posts (usual result): 151.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 151, \"predicted_log_ratio\": 0.99}",
+      "parsed": {
+        "predicted_views": 151,
+        "predicted_log_ratio": 0.99
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-06\nPost title/caption: The Swan House \ud83e\udddb\ud83c\udffb\u200d\u2640\ufe0f\ud83c\udf32\u2728 I was fortunate enough to take a trip to St. Helens, OR for Halloween! \ud83c\udf83 it was so cool seeing the Swan house irl- and I hope one day to book it as an [redacted] \ud83d\ude4f\ud83c\udffb\ud83d\udda4 #twilight #swanhouse #bellaswan #charlieswan #vampire\nTheir latest 10 earlier post like counts (oldest to newest): [2, 1, 1, 0, 0, 1, 1, 0, 2, 1]\nMedian of these 10 earlier posts (usual result): 1.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 3, \"predicted_log_ratio\": 0.95}",
+      "parsed": {
+        "predicted_views": 3,
+        "predicted_log_ratio": 0.95
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-24\nPost title/caption: \ud83d\udcda Step into the Museum Archives housed in the Gottesman Research Library and Learning Center with Harold Boeschenstein Director Tom Baione, and meet the vampire squid. This deep-sea animal lives as much as 4,000 ft (1,200 m) below the water\u2019s surface.\nTheir latest 10 earlier post like counts (oldest to newest): [144, 82, 129, 43, 94, 109, 41, 236, 60, 111]\nMedian of these 10 earlier posts (usual result): 101.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 111, \"predicted_log_ratio\": 0.7}",
+      "parsed": {
+        "predicted_views": 111,
+        "predicted_log_ratio": 0.7
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-09-30\nPost title/caption: A Great Egret stretching and watching the waters in the morning light.\nTheir latest 10 earlier post like counts (oldest to newest): [2146, 305, 492, 687, 1758, 1471, 263, 376, 923, 497]\nMedian of these 10 earlier posts (usual result): 592.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10000, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 10000,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-18\nPost title/caption: next-20261117: linux-next Version: next-20261117 (linux-next) Released: 2026-11-17 [redacted] #linux #kernel\nTheir latest 10 earlier post like counts (oldest to newest): [0, 1, 0, 0, 3, 0, 1, 1, 1, 3]\nMedian of these 10 earlier posts (usual result): 1.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 4, \"predicted_log_ratio\": 0.95}",
+      "parsed": {
+        "predicted_views": 4,
+        "predicted_log_ratio": 0.95
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-02\nPost title/caption: \ud83e\udd1d\ud83e\udec2\ud83c\udf04\u270c\ufe0f\nTheir latest 10 earlier post like counts (oldest to newest): [287, 518, 1552, 68, 382, 191, 336, 411, 41, 997]\nMedian of these 10 earlier posts (usual result): 359.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1000, \"predicted_log_ratio\": -0.000000}",
+      "parsed": {
+        "predicted_views": 1000,
+        "predicted_log_ratio": -0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-01\nPost title/caption: Going for an 11 hour flight, any tips for good Steam Deck games?\nTheir latest 10 earlier post like counts (oldest to newest): [14, 13, 3, 18, 12, 9, 8, 11, 3, 17]\nMedian of these 10 earlier posts (usual result): 11.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 11, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 11,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-05\nPost title/caption: Marie isn\u2019t leaving Stuart for another man, exactly. She\u2019s leaving him for the badgers. [redacted] Animal Lovers \u2013 \u2018a bitterly funny book\u2019 (Mark Watson) \u2013 is back in print from Salt. \u00a310.99 www.saltpublishing.com/products/ani...\nTheir latest 10 earlier post like counts (oldest to newest): [5, 7, 42, 7, 3, 5, 3, 3, 9, 5]\nMedian of these 10 earlier posts (usual result): 5.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 8, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 8,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-01\nPost title/caption: Smelling of Rooks began on Sunday evenings, as a way of easing \u2018the sadness of my suddenly empty house\u2019. Nine years of posts later, it\u2019s a book. What\u2019s your Sunday-evening ritual? \u00a312.99 www.saltpublishing.com/products/sme... #BookSky\nTheir latest 10 earlier post like counts (oldest to newest): [4, 5, 3, 5, 5, 7, 42, 7, 3, 5]\nMedian of these 10 earlier posts (usual result): 5.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 8, \"predicted_log_ratio\": 0.0}",
+      "parsed": {
+        "predicted_views": 8,
+        "predicted_log_ratio": 0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-03\nPost title/caption: Customs are open as of the time of this post! We'll close 'em when we've got our fill! ambushtoys.com/pages/custom...\nTheir latest 10 earlier post like counts (oldest to newest): [132, 262, 22, 14, 52, 15, 38, 24, 21, 134]\nMedian of these 10 earlier posts (usual result): 31.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 179, \"predicted_log_ratio\": 0.92}",
+      "parsed": {
+        "predicted_views": 179,
+        "predicted_log_ratio": 0.92
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-09\nPost title/caption: \u2604\ufe0f Do you remember where you were on this day 34 years ago? If you were hanging out in Peekskill, New York, you might have seen a meteorite fall from the sky. It all started when a fireball flashed over Peekskill, startling fans at a high school football game. Photo: \u00a9 AMNH\nTheir latest 10 earlier post like counts (oldest to newest): [2, 191, 91, 41, 43, 43, 76, 23, 18, 127]\nMedian of these 10 earlier posts (usual result): 43.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 23, \"predicted_log_ratio\": 0.5}",
+      "parsed": {
+        "predicted_views": 23,
+        "predicted_log_ratio": 0.5
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-21\nPost title/caption: A young American Red Squirrel. There was something very interesting in the leaves - likely something tasty - as this young one kept coming down from the tree to snoot around in one leaf-covered spot.\nTheir latest 10 earlier post like counts (oldest to newest): [443, 666, 758, 1247, 1051, 1011, 733, 463, 613, 767]\nMedian of these 10 earlier posts (usual result): 745.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1011, \"predicted_log_ratio\": 0.99}",
+      "parsed": {
+        "predicted_views": 1011,
+        "predicted_log_ratio": 0.99
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-09-28\nPost title/caption: i come back to Bluesky and everyone has a fraction after their posts\nTheir latest 10 earlier post like counts (oldest to newest): [5, 7, 4, 1, 15, 3, 5, 0, 0, 7]\nMedian of these 10 earlier posts (usual result): 4.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 12, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 12,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-29\nPost title/caption: Morning\nTheir latest 10 earlier post like counts (oldest to newest): [706, 489, 577, 608, 697, 610, 754, 1028, 1233, 773]\nMedian of these 10 earlier posts (usual result): 701.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1028, \"predicted_log_ratio\": 0.999999}",
+      "parsed": {
+        "predicted_views": 1028,
+        "predicted_log_ratio": 0.999999
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-19\nPost title/caption: Next Fest is back, with a new and improved UI for all your browsing needs! From now until October 26th, check out thousands (literally) of demos for games of all types - from frantic cooking typers to frozen railway games, there's something for everyone. store.[redacted]powered.com/sale/nextfest\nTheir latest 10 earlier post like counts (oldest to newest): [1008, 426, 622, 607, 425, 429, 533, 427, 937, 510]\nMedian of these 10 earlier posts (usual result): 521.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1008, \"predicted_log_ratio\": 0.999}",
+      "parsed": {
+        "predicted_views": 1008,
+        "predicted_log_ratio": 0.999
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-05\nPost title/caption: Totally in love <3\nTheir latest 10 earlier post like counts (oldest to newest): [3, 4, 3, 3, 2, 1, 1, 1, 5, 1]\nMedian of these 10 earlier posts (usual result): 2.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 7, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 7,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-14\nPost title/caption: A male Gadwall showing the chestnut coloring in his wings. I find the scallop pattern on the lower neck/chest to be quite pretty. The males have a deep call, which are referred to \"burp\" calls.\nTheir latest 10 earlier post like counts (oldest to newest): [1133, 744, 455, 739, 725, 771, 1568, 1109, 1121, 703]\nMedian of these 10 earlier posts (usual result): 757.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1133, \"predicted_log_ratio\": 0.0}",
+      "parsed": {
+        "predicted_views": 1133,
+        "predicted_log_ratio": 0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-16\nPost title/caption: A young Red-tailed Hawk landing at the edge of the forest after a successful hunt.\nTheir latest 10 earlier post like counts (oldest to newest): [833, 687, 92, 886, 865, 629, 615, 558, 636, 476]\nMedian of these 10 earlier posts (usual result): 632.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1000, \"predicted_log_ratio\": -0.000000}",
+      "parsed": {
+        "predicted_views": 1000,
+        "predicted_log_ratio": -0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-29\nPost title/caption: #IsmuasMonthOfMusic #MusicChallenge Day 30: A song that uses found sounds creatively Public Enemy \"Night Of The Living Baseheads\" www.youtube.com/watch?v=9-J4...\nTheir latest 10 earlier post like counts (oldest to newest): [31, 18, 23, 27, 20, 14, 28, 18, 21, 23]\nMedian of these 10 earlier posts (usual result): 22.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 50, \"predicted_log_ratio\": -0.000000}",
+      "parsed": {
+        "predicted_views": 50,
+        "predicted_log_ratio": -0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-16\nPost title/caption: A Tufted Titmouse perched in a poison sumac bush, which have beautiful red colors in the Fall.\nTheir latest 10 earlier post like counts (oldest to newest): [833, 687, 92, 886, 865, 629, 615, 558, 636, 476]\nMedian of these 10 earlier posts (usual result): 632.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1000, \"predicted_log_ratio\": -0.000000}",
+      "parsed": {
+        "predicted_views": 1000,
+        "predicted_log_ratio": -0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-16\nPost title/caption: December 2020: Berlin, St Petersburg, Moscow, Rostov-on-Don \u2013 and finally Kharkiv, where Nadezda Bobyleva hoped to find her father. Two Hopes (Dve Nadezdi). \u00a310.99 www.saltpublishing.com/products/two...\nTheir latest 10 earlier post like counts (oldest to newest): [5, 1, 1, 4, 8, 4, 4, 8, 9, 2]\nMedian of these 10 earlier posts (usual result): 4.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 37, \"predicted_log_ratio\": 0.99}",
+      "parsed": {
+        "predicted_views": 37,
+        "predicted_log_ratio": 0.99
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-03\nPost title/caption: 7.2.9: stable Version: 7.2.9 (stable) Released: 2026-10-03 Source: linux-7.2.9.tar.xz PGP Signature: linux-7.2.9.tar.sign Patch: full ( incremental ) ChangeLog: ChangeLog-7.2.9 [redacted] #linux #kernel\nTheir latest 10 earlier post like counts (oldest to newest): [1, 4, 1, 2, 2, 1, 1, 3, 1, 1]\nMedian of these 10 earlier posts (usual result): 1.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 1.5}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 1.5
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-11\nPost title/caption: 7.2.10: stable Version: 7.2.10 (stable) Released: 2026-10-11 Source: linux-7.2.10.tar.xz PGP Signature: linux-7.2.10.tar.sign Patch: full ( incremental ) ChangeLog: ChangeLog-7.2.10 [redacted] #linux #kernel\nTheir latest 10 earlier post like counts (oldest to newest): [2, 1, 1, 0, 0, 0, 0, 0, 0, 4]\nMedian of these 10 earlier posts (usual result): 0.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 5, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 5,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-12\nPost title/caption: Keshia Rose works in Developer Relations at Fingerprint. She joins Gregor Vand to discuss device fingerprinting, fraud prevention, AI agents, bot detection, and online privacy. softwareengineeringdaily.com/podcasts/fra...\nTheir latest 10 earlier post like counts (oldest to newest): [4, 0, 0, 0, 3, 0, 1, 1, 0, 2]\nMedian of these 10 earlier posts (usual result): 0.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 8, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 8,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-09-29\nPost title/caption: next-20260929: linux-next Version: next-20260929 (linux-next) Released: 2026-09-29 [redacted] #linux #kernel\nTheir latest 10 earlier post like counts (oldest to newest): [1, 1, 1, 1, 5, 1, 4, 1, 2, 2]\nMedian of these 10 earlier posts (usual result): 1.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 37, \"predicted_log_ratio\": 0.8}",
+      "parsed": {
+        "predicted_views": 37,
+        "predicted_log_ratio": 0.8
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-02\nPost title/caption: Rook or puffin? Funny, tender and very Norfolk \u2013 or Venice, 1817, with a milliner and an assassin. Which is yours? Rooks: www.saltpublishing.com/products/sme... Puffin: www.saltpublishing.com/products/the... #BookSky\nTheir latest 10 earlier post like counts (oldest to newest): [4, 5, 3, 5, 5, 7, 42, 7, 3, 5]\nMedian of these 10 earlier posts (usual result): 5.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 9, \"predicted_log_ratio\": 0.0}",
+      "parsed": {
+        "predicted_views": 9,
+        "predicted_log_ratio": 0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-01\nPost title/caption: 7.4-rc1: mainline Version: 7.4-rc1 (mainline) Released: 2026-11-01 Source: linux-7.4-rc1.tar.gz Patch: full [redacted] #linux #kernel\nTheir latest 10 earlier post like counts (oldest to newest): [4, 1, 1, 0, 1, 0, 0, 1, 1, 2]\nMedian of these 10 earlier posts (usual result): 1.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 3, \"predicted_log_ratio\": 0.95}",
+      "parsed": {
+        "predicted_views": 3,
+        "predicted_log_ratio": 0.95
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-04\nPost title/caption: next-20261104: linux-next Version: next-20261104 (linux-next) Released: 2026-11-04 [redacted] #linux #kernel\nTheir latest 10 earlier post like counts (oldest to newest): [1, 0, 0, 1, 1, 2, 2, 0, 0, 0]\nMedian of these 10 earlier posts (usual result): 0.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 3, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 3,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-06\nPost title/caption: #PitchYaGame time\ud83c\udf88 Robot vacuums. Balloons. Swords. Zero friendships left. Roombattle is the party battler where up to 6 players smash the room and pop each other\u2019s balloons. Nintendo Switch, Dec 3 \u00b7 Out now on Steam www.nintendo.com/us/store/pro...\nTheir latest 10 earlier post like counts (oldest to newest): [8, 8, 8, 9, 10, 9, 9, 3, 1, 1]\nMedian of these 10 earlier posts (usual result): 8.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.5}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.5
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-06\nPost title/caption: Alon Schindel is the VP of AI and Threat Research at [redacted] He joins Gregor Vand to discuss instant exploits, AI security, vulnerability disclosure, the growing strain on open source maintainers, and more. [redacted] softwareengineeringdaily.com/podcasts/sec...\nTheir latest 10 earlier post like counts (oldest to newest): [0, 18, 0, 0, 0, 2, 0, 1, 1, 0]\nMedian of these 10 earlier posts (usual result): 0.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 3, \"predicted_log_ratio\": 0.95}",
+      "parsed": {
+        "predicted_views": 3,
+        "predicted_log_ratio": 0.95
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-10\nPost title/caption: Smelling of Rooks is a finalist in The People\u2019s Book Prize 2027, and the winners are chosen by readers. Voting is open until April 2027. Vote for Louis de Berni\u00e8res here: peoplesbookprize.com/2026-books/s... #BookSky\nTheir latest 10 earlier post like counts (oldest to newest): [9, 5, 2, 10, 5, 11, 5, 10, 5, 7]\nMedian of these 10 earlier posts (usual result): 6.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 34, \"predicted_log_ratio\": -0.8}",
+      "parsed": {
+        "predicted_views": 34,
+        "predicted_log_ratio": -0.8
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-10\nPost title/caption: FYI to all The Legend of Zelda: Ocarina of Time Remake gamers! If you can't make the game work with Elgato capture card after the new Switch update, make sure to go into you settings and turn off VRR \u2764\ufe0f\nTheir latest 10 earlier post like counts (oldest to newest): [3, 18, 12, 9, 8, 11, 3, 17, 2, 9]\nMedian of these 10 earlier posts (usual result): 9.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 45, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 45,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-26\nPost title/caption: An American Bittern portrait. These birds are often camouflaged among the cattails.\nTheir latest 10 earlier post like counts (oldest to newest): [714, 731, 631, 588, 757, 638, 868, 962, 762, 499]\nMedian of these 10 earlier posts (usual result): 722.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-31\nPost title/caption: The last day of October \u2013 the right moment to mention a book called Not Even October. Tim Relf\u2019s debut collection of poems is out on 9 November. \u2018Incisive and moving\u2019 (Richard E. Grant). \u00a310.99 www.saltpublishing.com/products/not...\nTheir latest 10 earlier post like counts (oldest to newest): [4, 5, 3, 5, 5, 7, 42, 7, 3, 5]\nMedian of these 10 earlier posts (usual result): 5.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 8, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 8,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-20\nPost title/caption: Ever seen a white Raven? This bird's striking pale plumage is the result of the genetic mutations leucism or albinism. White Ravens are rare. An estimated 1 in 30,000 individuals is born without this species\u2019 signature black plumage. Photo: cedarleaf, CC BY-NC 4.0, iNaturalist\nTheir latest 10 earlier post like counts (oldest to newest): [127, 82, 44, 50, 76, 144, 82, 129, 43, 94]\nMedian of these 10 earlier posts (usual result): 82.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 129, \"predicted_log_ratio\": 0.98}",
+      "parsed": {
+        "predicted_views": 129,
+        "predicted_log_ratio": 0.98
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-02\nPost title/caption: \ud83d\ude45\u200d\u2640\ufe0f\u270a\ufe0f\u2694\ufe0f\u2696\ufe0f\nTheir latest 10 earlier post like counts (oldest to newest): [79, 366, 795, 326, 1070, 179, 734, 710, 422, 685]\nMedian of these 10 earlier posts (usual result): 553.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1000, \"predicted_log_ratio\": -0.000000}",
+      "parsed": {
+        "predicted_views": 1000,
+        "predicted_log_ratio": -0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-05\nPost title/caption: A Black-capped Chickadee perched next to American Basswood nutlets.\nTheir latest 10 earlier post like counts (oldest to newest): [460, 747, 1123, 1174, 380, 609, 573, 406, 546, 1313]\nMedian of these 10 earlier posts (usual result): 591.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1174, \"predicted_log_ratio\": 0.92}",
+      "parsed": {
+        "predicted_views": 1174,
+        "predicted_log_ratio": 0.92
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-20\nPost title/caption: I can\u2019t with this girl LOL \ud83d\udc08\u200d\u2b1b\ud83c\udf80 My most recent read + the little Halloween haul \ud83e\udd87\u2728 #vs #victoriassecret #pink #pinkandblack #pastelgoth\nTheir latest 10 earlier post like counts (oldest to newest): [1, 2, 1, 1, 0, 1, 0, 1, 3, 1]\nMedian of these 10 earlier posts (usual result): 1.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 4, \"predicted_log_ratio\": -5.79}",
+      "parsed": {
+        "predicted_views": 4,
+        "predicted_log_ratio": -5.79
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-01\nPost title/caption: A pair of male Northern Flickers chasing each other around in the tree tops.\nTheir latest 10 earlier post like counts (oldest to newest): [687, 1758, 1471, 263, 376, 923, 497, 807, 646, 294]\nMedian of these 10 earlier posts (usual result): 666.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1000, \"predicted_log_ratio\": -0.000000}",
+      "parsed": {
+        "predicted_views": 1000,
+        "predicted_log_ratio": -0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-16\nPost title/caption: A Blue Jay prepares to launch to get out of the way of an incoming Red-bellied Woodpecker.\nTheir latest 10 earlier post like counts (oldest to newest): [1109, 1121, 703, 747, 154, 859, 1153, 635, 773, 638]\nMedian of these 10 earlier posts (usual result): 760.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1153, \"predicted_log_ratio\": 0.99}",
+      "parsed": {
+        "predicted_views": 1153,
+        "predicted_log_ratio": 0.99
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-15\nPost title/caption: \ud83d\udcc3\ud83d\ude45\u200d\u2640\ufe0f\ud83e\udd1d\ud83e\uddcf\u200d\u2640\ufe0f\nTheir latest 10 earlier post like counts (oldest to newest): [724, 706, 292, 23, 368, 376, 341, 578, 103, 1222]\nMedian of these 10 earlier posts (usual result): 372.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1222, \"predicted_log_ratio\": -0.0}",
+      "parsed": {
+        "predicted_views": 1222,
+        "predicted_log_ratio": -0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-16\nPost title/caption: I know is just another mockup, but an entire game with that visuals and smooth character and background animations, well...\nTheir latest 10 earlier post like counts (oldest to newest): [19, 12, 9, 12, 10, 13, 15, 13, 13, 14]\nMedian of these 10 earlier posts (usual result): 13.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 13, \"predicted_log_ratio\": 0.87}",
+      "parsed": {
+        "predicted_views": 13,
+        "predicted_log_ratio": 0.87
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-26\nPost title/caption: It's extremely rare for me to revisit a game I have covered. Last year I lost myself in [redacted] Vagrus. This year, in Cyber Knights: Flashpoint from [redacted] . ~20h in a new save! And it's on a Steam sale for today! #indiegame #indiedev #indiegames #indiegamedev\nTheir latest 10 earlier post like counts (oldest to newest): [11, 18, 9, 17, 12, 1, 9, 7, 10, 13]\nMedian of these 10 earlier posts (usual result): 10.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 14, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 14,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-25\nPost title/caption: Sabrina the Teenage Witch Gigapet \ud83d\udc08\u200d\u2b1b\ud83d\udc9c\u2728 #90s #sabrinatheteenagewitch #salem #gigapet #tamagotchi\nTheir latest 10 earlier post like counts (oldest to newest): [1, 3, 1, 1, 0, 3, 0, 0, 1, 1]\nMedian of these 10 earlier posts (usual result): 1.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 4, \"predicted_log_ratio\": 0.8}",
+      "parsed": {
+        "predicted_views": 4,
+        "predicted_log_ratio": 0.8
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-11\nPost title/caption: \ud83d\ude45\u200d\u2640\ufe0f\ud83d\udcb0\ud83c\udf33\ud83e\udec2\nTheir latest 10 earlier post like counts (oldest to newest): [449, 727, 674, 146, 1187, 295, 579, 380, 880, 728]\nMedian of these 10 earlier posts (usual result): 626.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1152, \"predicted_log_ratio\": -0.0000}",
+      "parsed": {
+        "predicted_views": 1152,
+        "predicted_log_ratio": -0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-17\nPost title/caption: Celebrating 27 years of independent publishing. www.saltpublishing.com Beautiful books you won\u2019t forget\nTheir latest 10 earlier post like counts (oldest to newest): [6, 18, 10, 2, 4, 17, 7, 1, 3, 3]\nMedian of these 10 earlier posts (usual result): 5.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 19, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 19,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-01\nPost title/caption: The FFVI remake we fans deserve: - #OctoLike graphics - Orchestral music - Reinvented combat Featuring fan-made generatd art.\nTheir latest 10 earlier post like counts (oldest to newest): [9, 25, 7, 28, 12, 30, 28, 31, 40, 6]\nMedian of these 10 earlier posts (usual result): 26.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-30\nPost title/caption: 6.18.60: longterm Version: 6.18.60 (longterm) Released: 2026-10-30 Source: linux-6.18.60.tar.xz PGP Signature: linux-6.18.60.tar.sign Patch: full ( incremental ) ChangeLog: ChangeLog-6.18.60 [redacted] #linux #kernel\nTheir latest 10 earlier post like counts (oldest to newest): [1, 4, 1, 1, 0, 1, 0, 0, 1, 1]\nMedian of these 10 earlier posts (usual result): 1.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-19\nPost title/caption: I watched this young Red-tailed Hawk dive into the grasses. I couldn't tell at first if the hawk caught anything, but after getting further down the nature trail I spotted the hawk on this log, claws empty.\nTheir latest 10 earlier post like counts (oldest to newest): [476, 434, 565, 527, 895, 511, 650, 749, 1032, 568]\nMedian of these 10 earlier posts (usual result): 566.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1032, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 1032,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-11\nPost title/caption: A Swamp Sparrow surrounded by the Fall colors of a Poison Sumac.\nTheir latest 10 earlier post like counts (oldest to newest): [498, 493, 814, 963, 386, 314, 850, 441, 466, 387]\nMedian of these 10 earlier posts (usual result): 479.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1000, \"predicted_log_ratio\": -0.000000}",
+      "parsed": {
+        "predicted_views": 1000,
+        "predicted_log_ratio": -0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-10\nPost title/caption: Join us on Nov 11 at UBC's War Memorial Gymnasium for a ceremony to commemorate Remembrance Day. All UBC students, faculty, staff and community members are invited to attend\u2014to honour and remember all those who served in times of war, military conflict and peace. ceremonies.ubc.ca/remembrance-...\nTheir latest 10 earlier post like counts (oldest to newest): [2, 3, 2, 0, 5, 1, 2, 2, 5, 0]\nMedian of these 10 earlier posts (usual result): 2.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 4, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 4,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-26\nPost title/caption: Welcome Watchers of illusion, #Bluesky and #PCEngine fans! It's the start of Spooky week, so lets kick it off with Splatterhouse on the PC Engine. Not done a theme week for a while :D #splatterhouse #splatterhousepcengine #pcenginegames #turbografx16 #namco #retrohorror #horrorgames #retrogaming\nTheir latest 10 earlier post like counts (oldest to newest): [0, 6, 5, 1, 0, 2, 4, 4, 1, 4]\nMedian of these 10 earlier posts (usual result): 3.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 8, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 8,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-30\nPost title/caption: Happy Friday\nTheir latest 10 earlier post like counts (oldest to newest): [489, 577, 608, 697, 610, 754, 1028, 1233, 773, 525]\nMedian of these 10 earlier posts (usual result): 653.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1233, \"predicted_log_ratio\": 0.0}",
+      "parsed": {
+        "predicted_views": 1233,
+        "predicted_log_ratio": 0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-09-30\nPost title/caption: The Resplendent Quetzal inhabits the cloud forests of Central America. Males showcase brilliant iridescent green plumage that contrasts with a vibrant shock of red on their bellies, and their tail feathers can grow up to 3 ft (0.9 m) long! Photo: Martin Walsh, CC BY-NC-ND 4.0, iNaturalist\nTheir latest 10 earlier post like counts (oldest to newest): [31, 22, 966, 410, 529, 73, 172, 53, 48, 39]\nMedian of these 10 earlier posts (usual result): 63.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.0}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-11\nPost title/caption: Nothing says love like a great book. Memoir and non-fiction to give: Smelling of Rooks, Two Hopes, Clinging to the Crags and Finders, Keepers. www.saltpublishing.com/collections/... #SaltBooks #ChristmasBooks\nTheir latest 10 earlier post like counts (oldest to newest): [5, 11, 5, 10, 5, 7, 3, 8, 8, 3]\nMedian of these 10 earlier posts (usual result): 6.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 49, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 49,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-12\nPost title/caption: It's weird duck time! The Northern Shovelers have arrived. If you're wondering what the male is eating, I believe that's a small snail. Shovelers' beaks are lined with lamellae, which are comb-like structures that act like a sieve to filter out water while trapping food.\nTheir latest 10 earlier post like counts (oldest to newest): [814, 963, 386, 314, 850, 441, 466, 387, 471, 1362]\nMedian of these 10 earlier posts (usual result): 468.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1362, \"predicted_log_ratio\": 0.0}",
+      "parsed": {
+        "predicted_views": 1362,
+        "predicted_log_ratio": 0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-14\nPost title/caption: Love that psx aesthetic, everything looking great\nTheir latest 10 earlier post like counts (oldest to newest): [19, 12, 9, 12, 10, 13, 15, 13, 13, 14]\nMedian of these 10 earlier posts (usual result): 13.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 14, \"predicted_log_ratio\": 0.8}",
+      "parsed": {
+        "predicted_views": 14,
+        "predicted_log_ratio": 0.8
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-08\nPost title/caption: A female Eastern Bluebird ready to launch.\nTheir latest 10 earlier post like counts (oldest to newest): [546, 1313, 1245, 1526, 441, 355, 454, 498, 493, 814]\nMedian of these 10 earlier posts (usual result): 522.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 700, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 700,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-09-30\nPost title/caption: Finally home and relaxing\nTheir latest 10 earlier post like counts (oldest to newest): [1011, 615, 472, 755, 1441, 966, 691, 534, 549, 211]\nMedian of these 10 earlier posts (usual result): 653.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1088, \"predicted_log_ratio\": -0.000000}",
+      "parsed": {
+        "predicted_views": 1088,
+        "predicted_log_ratio": -0.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-01\nPost title/caption: next-20261001: linux-next Version: next-20261001 (linux-next) Released: 2026-10-01 [redacted] #linux #kernel\nTheir latest 10 earlier post like counts (oldest to newest): [1, 1, 1, 5, 1, 4, 1, 2, 2, 1]\nMedian of these 10 earlier posts (usual result): 1.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-28\nPost title/caption: Teachers and parents, you\u2019ve been asking me for years to turn my award-winning science videos into lessons, so I made ADVENTURES instead \ud83d\ude2d LearnScience.org opens December 7th with free science adventures for middle school through college, worksheets, answer keys and teacher guides included! \ud83e\uddea\nTheir latest 10 earlier post like counts (oldest to newest): [24, 124, 18, 47, 118, 336, 39, 726, 157, 41]\nMedian of these 10 earlier posts (usual result): 82.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 157, \"predicted_log_ratio\": 0.99}",
+      "parsed": {
+        "predicted_views": 157,
+        "predicted_log_ratio": 0.99
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-30\nPost title/caption: #MusicChallenge #IsmuasMonthOfMusic Day 31 - A spooky song Talking Heads \"Psycho Killer\" www.youtube.com/watch?v=CJ54...\nTheir latest 10 earlier post like counts (oldest to newest): [18, 23, 27, 20, 14, 28, 18, 21, 23, 15]\nMedian of these 10 earlier posts (usual result): 20.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 19, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 19,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-12\nPost title/caption: A White-throated Sparrow in a pleasingly round shape.\nTheir latest 10 earlier post like counts (oldest to newest): [493, 814, 963, 386, 314, 850, 441, 466, 387, 471]\nMedian of these 10 earlier posts (usual result): 468.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 471, \"predicted_log_ratio\": 0.99}",
+      "parsed": {
+        "predicted_views": 471,
+        "predicted_log_ratio": 0.99
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-09-28\nPost title/caption: next-20260928: linux-next Version: next-20260928 (linux-next) Released: 2026-09-28 [redacted] #linux #kernel\nTheir latest 10 earlier post like counts (oldest to newest): [3, 1, 1, 1, 1, 5, 1, 4, 1, 2]\nMedian of these 10 earlier posts (usual result): 1.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 10, \"predicted_log_ratio\": 1.0}",
+      "parsed": {
+        "predicted_views": 10,
+        "predicted_log_ratio": 1.0
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-11-14\nPost title/caption: Gym done\nTheir latest 10 earlier post like counts (oldest to newest): [841, 652, 800, 700, 389, 387, 1357, 781, 807, 1398]\nMedian of these 10 earlier posts (usual result): 790.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 1398, \"predicted_log_ratio\": 0.999999}",
+      "parsed": {
+        "predicted_views": 1398,
+        "predicted_log_ratio": 0.999999
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-12\nPost title/caption: Welcome watchers of illusion, #Bluesky and #Speccy Fans! I'm back and Pac is Back, on the Spectrum with Pac-Mania. A fab conversion of the Namco Arcade game, the Speccy shows why it rocks #pacmania #pacmaniazx #pacman #zxspectrum #grandslam #namco #speccygames #arcadegame #retrogames #8bitgaming\nTheir latest 10 earlier post like counts (oldest to newest): [2, 4, 0, 3, 1, 0, 6, 5, 1, 0]\nMedian of these 10 earlier posts (usual result): 1.5\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 7, \"predicted_log_ratio\": 0.9}",
+      "parsed": {
+        "predicted_views": 7,
+        "predicted_log_ratio": 0.9
+      }
+    },
+    {
+      "split": "unseen",
+      "prompt": "A creator (identity hidden) is publishing a new post.\nPost date: 2026-10-13\nPost title/caption: Tengo intenci\u00f3n de dibujar a los primeros 151, a ver si no muero en el intento\nTheir latest 10 earlier post like counts (oldest to newest): [55, 63, 4, 33, 25, 24, 3, 8, 5, 3]\nMedian of these 10 earlier posts (usual result): 16.0\n\nPredict the like count of this new post and the log ratio:\nlog((predicted_views + 1) / (usual_result + 1)).",
+      "raw": "{\"predicted_views\": 151, \"predicted_log_ratio\": 0.97}",
+      "parsed": {
+        "predicted_views": 151,
+        "predicted_log_ratio": 0.97
+      }
+    }
+  ],
+  "report": {
+    "seen": {
+      "n": 100,
+      "model_mae": 0.5136447798748288,
+      "llm_mae": 1.0070155928535145,
+      "ci": [
+        0.3269233956362309,
+        0.6700958712557095
+      ]
+    },
+    "unseen": {
+      "n": 100,
+      "model_mae": 0.38661579184531,
+      "llm_mae": 0.8821112321058016,
+      "ci": [
+        0.3430559329701012,
+        0.7098048592465568
+      ]
+    }
+  }
+}

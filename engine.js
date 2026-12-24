@@ -108,7 +108,8 @@ function why(pool,p,r,c){
  if(x.score>0)threshold=Math.min(threshold,Math.max(0,r.score-f.score)/x.score)
  }
  if(!isFinite(best))return 'No feasible combination can include this creator.';
- return 'Forcing inclusion costs '+Math.round(r.score-best).toLocaleString('en-IN')+' risk-adjusted views. '+(swap.length?'Displaces '+swap.join(', ')+'. ':'Other slot counts change. ')+(isFinite(threshold)?'Break-even lift across all slot scores ≈ '+(threshold*100).toFixed(2)+'%.':'No positive slot score.')
+ const unit=typeof metricWord==='function'?metricWord():'views';
+ return 'Forcing inclusion costs '+Math.round(r.score-best).toLocaleString('en-IN')+' risk-adjusted '+unit+'. '+(swap.length?'Displaces '+swap.join(', ')+'. ':'Other slot counts change. ')+(isFinite(threshold)?'Break-even lift across all slot scores ≈ '+(threshold*100).toFixed(2)+'%.':'No positive slot score.')
 }
 function minimum(pool,p){
  let a=pool.filter(c=>!c.veto&&fit(c,p)&&!p.drop.includes(c.id)).map(c=>rate(c.subs)).sort((a,b)=>a-b),m=0;

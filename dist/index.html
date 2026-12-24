@@ -261,7 +261,8 @@ function why(pool,p,r,c){
  if(x.score>0)threshold=Math.min(threshold,Math.max(0,r.score-f.score)/x.score)
  }
  if(!isFinite(best))return 'No feasible combination can include this creator.';
- return 'Forcing inclusion costs '+Math.round(r.score-best).toLocaleString('en-IN')+' risk-adjusted views. '+(swap.length?'Displaces '+swap.join(', ')+'. ':'Other slot counts change. ')+(isFinite(threshold)?'Break-even lift across all slot scores ≈ '+(threshold*100).toFixed(2)+'%.':'No positive slot score.')
+ const unit=typeof metricWord==='function'?metricWord():'views';
+ return 'Forcing inclusion costs '+Math.round(r.score-best).toLocaleString('en-IN')+' risk-adjusted '+unit+'. '+(swap.length?'Displaces '+swap.join(', ')+'. ':'Other slot counts change. ')+(isFinite(threshold)?'Break-even lift across all slot scores ≈ '+(threshold*100).toFixed(2)+'%.':'No positive slot score.')
 }
 function minimum(pool,p){
  let a=pool.filter(c=>!c.veto&&fit(c,p)&&!p.drop.includes(c.id)).map(c=>rate(c.subs)).sort((a,b)=>a-b),m=0;
@@ -414,7 +415,7 @@ function render(){
  $('tabs').innerHTML=['Allocation','Debate · '+ledger.length,'Rejected','Trust'].map((n,i)=>'<button class="'+(tab===i?'active':'')+'" data-i="'+i+'">'+n+'</button>').join('');
  let reject=pool.filter(c=>!r?.a.some(x=>x.c===c)).sort((a,b)=>(options(b,p)[0]?.score||0)/rate(b.subs)-(options(a,p)[0]?.score||0)/rate(a.subs)),out='';
  if(tab===3){
- out='<h2>Our plan vs. Most-Followed</h2><div class="note">'+(report?.backtest?esc(report.backtest):'Not yet measured. Five historical plan dates and realized views are required for a fair comparison.')+'</div><h2>Evidence & limits</h2><p>Coverage of 80% intervals · '+esc(report?.coverage??'Not yet measured')+'<br>Leakage checks · '+esc(report?.checks??'No verified run loaded')+'</p><br><p>Rules check total budget, four or more creators, at most two mega creators, up to three posts each and a 35% individual cap. Edits can tighten these limits.</p><br><p>Portfolio percentiles use 2,000 independent scenario draws with clipped tails. Row ranges scale per-post bounds by estimated fill, trend and audit weight. They are scenario bounds, not measured portfolio coverage. Topic matching uses title terms and available model scores. Audit flags require human review.</p><br><p class="muted">'+esc($('source').textContent)+' · Backtests refer to the original brief. Live edits change the allocation using frozen estimates.</p>'
+ out='<h2>Our plan vs. Most-Followed</h2><div class="note">'+(report?.backtest?esc(report.backtest):'Not yet measured. Five historical plan dates and realized '+metricWord()+' are required for a fair comparison.')+'</div><h2>Evidence & limits</h2><p>Coverage of 80% intervals · '+esc(report?.coverage??'Not yet measured')+'<br>Leakage checks · '+esc(report?.checks??'No verified run loaded')+'</p><br><p>Rules check total budget, four or more creators, at most two mega creators, up to three posts each and a 35% individual cap. Edits can tighten these limits.</p><br><p>Portfolio percentiles use 2,000 independent scenario draws with clipped tails. Row ranges scale per-post bounds by estimated fill, trend and audit weight. They are scenario bounds, not measured portfolio coverage. Topic matching uses title terms and available model scores. Audit flags require human review.</p><br><p class="muted">'+esc($('source').textContent)+' · Backtests refer to the original brief. Live edits change the allocation using frozen estimates.</p>'
  }else if(!r)out='<h2>Adjust the brief to generate a plan.</h2>';
  else if(tab===0){
  let peak=Math.max(1,...r.a.map(x=>x.h));
@@ -457,7 +458,7 @@ function summary(){if(!pool.length)return 'Waiting for an approved dataset. Impo
  return money(r.spend)+' allocated across '+r.a.length+' creators and '+sum(r.a,x=>x.k)+' posts. '+money(p.budget-r.spend)+' left.'}
 function hello(){
  chatSession++;preview=null;lastId='';$('messages').replaceChildren();say('Hey '+opt.name+'! I’m '+opt.bot+', your campaign co-pilot. '+(r?'I’ve selected '+r.a.length+' creators for this '+(pool===cases?'test ':'')+'plan. Want to explore it together?':summary()));
- if(r){let x=r.a[0];say(x.c.id+' leads with '+fmt(x.v)+' weighted views. Ask why, or preview a new budget below.')}
+ if(r){let x=r.a[0];say(x.c.id+' leads with '+fmt(x.v)+' weighted '+metricWord()+'. Ask why, or preview a new budget below.')}
  if(pool===cases)say('Try “Budget 6 lakh karo” or “Compare C01 and C05”. Use AI settings for open-ended chat.')
 }
 function tips(){
@@ -467,7 +468,7 @@ function tips(){
 function explain(c){
  if(!r)return summary();lastId=c.id;
  let x=r.a.find(x=>x.c===c);
- return c.id+' · '+(x?x.k+(x.k===1?' post for ':' posts for ')+money(x.cost)+'. '+fmt(x.v)+' weighted views, '+fmt(100*c.fill[x.k-1]/x.k)+'% expected fill, '+fmt(100*c.trust)+'% audit weight and a '+c.trend.toFixed(2)+'× trend factor.':why(pool,p,r,c))
+ return c.id+' · '+(x?x.k+(x.k===1?' post for ':' posts for ')+money(x.cost)+'. '+fmt(x.v)+' weighted '+metricWord()+', '+fmt(100*c.fill[x.k-1]/x.k)+'% expected fill, '+fmt(100*c.trust)+'% audit weight and a '+c.trend.toFixed(2)+'× trend factor.':why(pool,p,r,c))
 }
 function tool(label){
  if(!label)return;
@@ -476,14 +477,14 @@ function tool(label){
  let a=r.a;
  if(label==='summary')return summary();
  if(label==='rules')return 'All five checks passed. Budget '+money(p.budget)+', at least four creators, at most '+p.mega+' mega creators, '+p.max+' posts per creator and a '+p.share+'% cap ('+money(p.budget*p.share/100)+').';
- if(label==='range'){let [l,m,h]=simulate(r);return 'Across 2,000 scenarios, the middle 80% spans '+fmt(l)+' to '+fmt(h)+' weighted views. Independent draws can miss shared shocks. Actual coverage is unmeasured.'}
+ if(label==='range'){let [l,m,h]=simulate(r);return 'Across 2,000 scenarios, the middle 80% spans '+fmt(l)+' to '+fmt(h)+' weighted '+metricWord()+'. Independent draws can miss shared shocks. Actual coverage is unmeasured.'}
  if(label==='efficient'){
  let x=[...a].sort((a,b)=>b.v/b.cost-a.v/a.cost)[0];lastId=x.c.id;
- return x.v?lastId+' has the lowest cost per 1,000 weighted views among the picks at '+money(1000*x.cost/x.v)+'. The full plan averages '+money(1000*r.spend/r.views)+'. This measures views, not sales.':'There are no positive view estimates.'
+ return x.v?lastId+' has the lowest cost per 1,000 weighted '+metricWord()+' among the picks at '+money(1000*x.cost/x.v)+'. The full plan averages '+money(1000*r.spend/r.views)+'. This measures '+metricWord()+', not sales.':'There are no positive '+metricWord()+' estimates.'
  }
  if(label==='risk'){
  let x=[...a].sort((a,b)=>(b.v-b.l)-(a.v-a.l))[0];lastId=x.c.id;
- return lastId+' has the largest downside gap, '+fmt(x.v-x.l)+' views below its central estimate. Try “Lower risk” to give steadier options more weight.'
+ return lastId+' has the largest downside gap, '+fmt(x.v-x.l)+' '+metricWord()+' below its central estimate. Try “Lower risk” to give steadier options more weight.'
  }
  if(label==='debate'){tab=1;render();return ledger.length?ledger.length+' conflicts. '+explain(ledger[0]):'No current conflicts.'}
 }
@@ -504,7 +505,7 @@ async function respond(s){
  if(!alt){let b=minimum(pool,q);return 'No change. '+(b?'You need at least '+money(b)+' for that mix.':'Too few creators match.')}
  preview={q,version};
  let delta=alt.views-(r?.views||0);
- return 'Preview · '+money(alt.spend)+' across '+alt.a.length+' creators, '+fmt(alt.views)+' weighted views.'+(r?' That’s '+fmt(Math.abs(delta))+(delta>=0?' more':' fewer')+' than now.':'')+' Your plan is unchanged.'
+ return 'Preview · '+money(alt.spend)+' across '+alt.a.length+' creators, '+fmt(alt.views)+' weighted '+metricWord()+'.'+(r?' That’s '+fmt(Math.abs(delta))+(delta>=0?' more':' fewer')+' than now.':'')+' Your plan is unchanged.'
  }
  if(/^(apply|apply preview|use that)$/.test(text)){
  if(!preview||preview.version!==version)return 'That preview is no longer current. Ask “What if 6L?” to start a new one.';
@@ -544,7 +545,7 @@ async function respond(s){
  if(patch.exclude){let c=pool.find(c=>c.id.toLowerCase()===patch.exclude.toLowerCase());if(!c)return 'Check the creator ID.';q.drop=[...q.drop,c.id]}
  if(data.brief){let b=data.brief;q.brief=[b.product,b.audience,...b.target_topics].filter(Boolean).join(' ').slice(0,250);q.goal=b.goal;q.avoid=[p.avoid,...b.avoid_topics].join(', ')}
  if(data.brief)await scoreBrief(q);if(requestVersion!==version)return 'Plan changed. Please ask again.';let alt=solve(pool,q);if(!alt)return 'That proposal does not produce a valid plan. Try a broader topic or a larger budget.';
- preview={q,version};return 'Preview · '+q.brief+' · budget '+money(q.budget)+' · max '+q.max+' posts · '+q.mega+' mega · '+q.share+'% cap · risk '+q.risk+' · excludes '+(q.drop.join(', ')||'none')+' · avoid '+q.avoid+'\n'+money(alt.spend)+' allocated, '+fmt(alt.views)+' weighted views.'
+ preview={q,version};return 'Preview · '+q.brief+' · budget '+money(q.budget)+' · max '+q.max+' posts · '+q.mega+' mega · '+q.share+'% cap · risk '+q.risk+' · excludes '+(q.drop.join(', ')||'none')+' · avoid '+q.avoid+'\n'+money(alt.spend)+' allocated, '+fmt(alt.views)+' weighted '+metricWord()+'.'
  }
  if(data.intent==='advice'&&data.reply)return backend+' · '+data.reply;
  let result=tool(data.intent);if(result)return result;

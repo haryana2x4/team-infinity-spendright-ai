@@ -290,13 +290,167 @@ def fetch_creator_posts(info: dict, end_dt: dt.datetime, final_start: dt.datetim
     return info, posts
 
 
+def hydrate_locked(collection_date: str, workers: int = 8):
+    """Re-hydrate the exact locked creator cohort & post URIs from data/bluesky_dids.csv and data/bluesky_post_uris.csv
+    via official unauthenticated Bluesky XRPC endpoints (getProfiles + getPosts).
+    Note: Live re-hydration fetches current public likeCount values; bit-identical reproduction of the
+    2026-12-23 UTC snapshot requires the original private/development.csv and private/sealed.csv files,
+    while all frozen evaluation tables and 200-post LLM receipts are committed under artifacts/.
+    """
+    dids_path = ROOT / "data/bluesky_dids.csv"
+    uris_path = ROOT / "data/bluesky_post_uris.csv"
+    if not dids_path.is_file() or not uris_path.is_file():
+        sys.exit("Missing data/bluesky_dids.csv or data/bluesky_post_uris.csv.")
+
+    day = dt.date.fromisoformat(collection_date)
+    end_dt = dt.datetime.combine(day - dt.timedelta(days=30), dt.time.min, tzinfo=dt.timezone.utc)
+    final_start = end_dt - dt.timedelta(days=56)
+
+    with dids_path.open("r", encoding="utf8", newline="") as f:
+        did_rows = list(csv.DictReader(f))
+    with uris_path.open("r", encoding="utf8", newline="") as f:
+        uri_rows = list(csv.DictReader(f))
+
+    by_cid = {}
+    for row in did_rows:
+        by_cid[row["channel_id"]] = {
+            "channel_id": row["channel_id"],
+            "did": row["did"],
+            "handle": row["handle"],
+            "niche": row["niche"],
+            "band": int(row["band"]),
+            "followers": 0,
+            "display_name": row["handle"],
+        }
+
+    print(f"Hydrating {len(did_rows)} locked profiles and {len(uri_rows):,} locked post URIs from Bluesky public AppView...")
+    with httpx.Client(timeout=20, headers=HEADERS) as client:
+        dids = [r["did"] for r in did_rows]
+        did_to_cid = {r["did"]: r["channel_id"] for r in did_rows}
+        for i in range(0, len(dids), 25):
+            batch = dids[i:i + 25]
+            data = get_json(client, "app.bsky.actor.getProfiles", [("actors", d) for d in batch])
+            if not data:
+                continue
+            for p in data.get("profiles", []):
+                cid = did_to_cid.get(p.get("did", ""))
+                if cid and cid in by_cid:
+                    by_cid[cid]["followers"] = int(p.get("followersCount") or 0)
+                    by_cid[cid]["display_name"] = p.get("displayName") or p.get("handle") or by_cid[cid]["handle"]
+
+    uri_to_meta = {r["uri"]: (r["video_id"], r["channel_id"]) for r in uri_rows}
+    all_uris = [r["uri"] for r in uri_rows]
+    batches = [all_uris[i:i + 25] for i in range(0, len(all_uris), 25)]
+
+    def fetch_batch(batch_uris):
+        out = []
+        with httpx.Client(timeout=20, headers=HEADERS) as client:
+            data = get_json(client, "app.bsky.feed.getPosts", [("uris", u) for u in batch_uris])
+            if not data:
+                return out
+            for post in data.get("posts", []):
+                uri = post.get("uri") or ""
+                if uri not in uri_to_meta:
+                    continue
+                vid, cid = uri_to_meta[uri]
+                info = by_cid.get(cid)
+                if not info:
+                    continue
+                rec = post.get("record") or {}
+                ts_raw = rec.get("createdAt") or post.get("indexedAt") or ""
+                try:
+                    ts = dt.datetime.fromisoformat(ts_raw.replace("Z", "+00:00"))
+                    if ts.tzinfo is None:
+                        ts = ts.replace(tzinfo=dt.timezone.utc)
+                except Exception:
+                    continue
+                if ts >= end_dt:
+                    continue
+                text = re.sub(r"\s+", " ", str(rec.get("text") or "")).strip()
+                if len(text) < 3:
+                    continue
+                tags = []
+                for facet in rec.get("facets") or []:
+                    for feat in facet.get("features") or []:
+                        if feat.get("$type", "").endswith("#tag") and feat.get("tag"):
+                            tags.append(str(feat["tag"]).lower())
+                embed = rec.get("embed") or post.get("embed") or {}
+                etype = str(embed.get("$type") or "")
+                is_visual = any(k in etype for k in ("images", "video"))
+                if "video" in etype:
+                    tags.append("embed_video")
+                elif "images" in etype:
+                    tags.append("embed_image")
+                elif "external" in etype:
+                    tags.append("embed_link")
+                elif "record" in etype:
+                    tags.append("embed_quote")
+                else:
+                    tags.append("embed_text")
+                out.append((ts, dict(
+                    video_id=vid,
+                    channel_id=cid,
+                    published_at_utc=ts.isoformat().replace("+00:00", "Z"),
+                    title=text[:450],
+                    duration_sec=30 if is_visual else 300,
+                    views=int(post.get("likeCount") or 0),
+                    subscriber_count=info["followers"],
+                    tags=" ".join(dict.fromkeys(tags))[:240],
+                    channel_title=info["display_name"],
+                )))
+        return out
+
+    posts = []
+    t0 = time.time()
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futs = [pool.submit(fetch_batch, b) for b in batches]
+        for idx, fut in enumerate(as_completed(futs), 1):
+            posts.extend(fut.result())
+            if idx % 200 == 0 or idx == len(batches):
+                print(f"  hydrated batches {idx}/{len(batches)} | posts={len(posts):,} | {time.time()-t0:.0f}s", flush=True)
+
+    posts.sort(key=lambda pair: (pair[1]["channel_id"], pair[0], pair[1]["video_id"]))
+    priv = ROOT / "private"
+    priv.mkdir(exist_ok=True)
+    cols = "video_id channel_id published_at_utc title duration_sec views subscriber_count tags channel_title".split()
+    dev_rows = sealed_rows = 0
+    with (priv / "development.csv").open("w", newline="", encoding="utf8") as fdev, \
+         (priv / "sealed.csv").open("w", newline="", encoding="utf8") as fsea:
+        wdev = csv.writer(fdev); wdev.writerow(cols)
+        wsea = csv.writer(fsea); wsea.writerow(cols)
+        for ts, row_dict in posts:
+            row = [row_dict[c] for c in cols]
+            if ts < final_start:
+                wdev.writerow(row); dev_rows += 1
+            else:
+                wsea.writerow(row); sealed_rows += 1
+
+    (priv / "collection.txt").write_text(str(day), encoding="utf8")
+    (priv / "source_meta.json").write_text(json.dumps(dict(
+        source="Bluesky AT Protocol Public AppView API (https://public.api.bsky.app)",
+        metric="likes",
+        collection_utc=str(day),
+        end_exclusive=str(end_dt.date()),
+        final_start=str(final_start.date()),
+        hydrated_from="data/bluesky_dids.csv + data/bluesky_post_uris.csv",
+        dev_posts=dev_rows,
+        sealed_posts=sealed_rows,
+    ), indent=2), encoding="utf8")
+    print(f"HYDRATE COMPLETE: dev_posts={dev_rows:,} | sealed_posts={sealed_rows:,} -> private/")
+
+
 def main():
-    ap = argparse.ArgumentParser(description="Collect real public Bluesky creator dataset via official AT Protocol API.")
+    ap = argparse.ArgumentParser(description="Collect or re-hydrate real public Bluesky creator dataset via official AT Protocol API.")
+    ap.add_argument("--hydrate", action="store_true", help="Re-hydrate exact locked cohort & post URIs from data/bluesky_dids.csv and data/bluesky_post_uris.csv")
     ap.add_argument("--target-candidates", type=int, default=950)
     ap.add_argument("--target-qualified", type=int, default=430)
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--collection-date", default="2026-12-23", help="UTC collection date YYYY-MM-DD")
     args = ap.parse_args()
+
+    if args.hydrate:
+        hydrate_locked(args.collection_date, workers=args.workers)
+        return
 
     day = dt.date.fromisoformat(args.collection_date)
     end_dt = dt.datetime.combine(day - dt.timedelta(days=30), dt.time.min, tzinfo=dt.timezone.utc)
