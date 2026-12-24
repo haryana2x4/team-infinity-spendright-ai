@@ -64,7 +64,11 @@ git diff 8b7bf3c9c69838679bb601dd8f7f0383cd100fd5..HEAD -- pipeline.py trend.py 
 When `private/development.csv`, `private/sealed.csv`, `private/collection.txt`, `private/source_meta.json`, and `private/final_started.json` from the original `2026-12-23 UTC` snapshot are present locally:
 
 ```bash
-python run_all.py --mode reproduce
+# macOS / Linux
+LLM_PROVIDER=local python run_all.py --mode reproduce
+
+# Windows PowerShell
+$env:LLM_PROVIDER="local"; python run_all.py --mode reproduce
 ```
 
 This runs the full test suite, verifies the locked split & sealed file SHA-256 digests, recomputes all three agents + 5-date spending plans + ablations from scratch using the saved 200-post LLM answers (`artifacts/llm_baseline_200.json`, zero fresh LLM calls), and writes identical outputs to `artifacts/reproduction/`.
